@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MMR_Tracker_Frontend.StaticOptionSelect" Title="Tracker Options" Width="560" Height="660"
+        MinWidth="430" MinHeight="340" WindowStartupLocation="CenterOwner">
+  <DockPanel Margin="8">
+    <StackPanel DockPanel.Dock="Bottom" Spacing="5" Margin="0,8,0,0">
+      <TextBlock Text="Font Example:" />
+      <TextBlock x:Name="richTextBox1" Text="Example @ 123 !" MinHeight="36" />
+      <WrapPanel>
+        <Button Content="Apply To Current Instance" Click="Button_Apply_To_Current" />
+        <Button Content="Set As Default" Click="Button_Set_Default" />
+        <Button Content="Reset Font" Click="Button_ResetFont" />
+        <Button Content="Cancel" IsCancel="True" Click="Cancel_Click" />
+      </WrapPanel>
+    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="panel1" Spacing="5" /></ScrollViewer>
+  </DockPanel>
+</Window>

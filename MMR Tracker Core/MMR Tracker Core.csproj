@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MMR_Tracker_Core</RootNamespace>
+    <AssemblyName>MMR Tracker Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Archipelago.MultiClient.Net" Version="6.6.1" />
+    <Reference Include="TDMUtils">
+      <HintPath>..\TDMUtils.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <TrackerGameProject Include="$(MSBuildThisFileDirectory)..\Games\MMR Tracker Game *\*.csproj" />
+  </ItemGroup>
+
+  <Target Name="BuildTrackerGameExtensions"
+          AfterTargets="Build"
+          BeforeTargets="GetCopyToOutputDirectoryItems"
+          Condition="'$(TrackerBuildGameExtensions)' != 'false'">
+    <MSBuild Projects="@(TrackerGameProject)"
+             Targets="Restore;Build"
+             BuildInParallel="true"
+             RemoveProperties="RuntimeIdentifier;SelfContained;PublishSingleFile;PublishAot;PublishTrimmed"
+             Properties="Configuration=$(Configuration);TrackerBuildGameExtensions=false" />
+    <ItemGroup>
+      <TrackerGameOutput Include="$(MSBuildThisFileDirectory)..\Games\MMR Tracker Game *\bin\$(Configuration)\net8.0\*.dll;$(MSBuildThisFileDirectory)..\Games\MMR Tracker Game *\bin\$(Configuration)\net8.0\MMR Tracker Game *"
+                         Exclude="$(MSBuildThisFileDirectory)..\Games\MMR Tracker Game *\bin\$(Configuration)\net8.0\MMR Tracker Core.dll;$(MSBuildThisFileDirectory)..\Games\MMR Tracker Game *\bin\$(Configuration)\net8.0\*.pdb" />
+      <TrackerGameFile Include="@(TrackerGameOutput->'%(Filename)%(Extension)')"
+                       Exclude="@(ReferenceCopyLocalPaths->'%(Filename)%(Extension)')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(TrackerGameOutput)"
+          DestinationFolder="$(TargetDir)"
+          SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <ContentWithTargetPath Include="@(TrackerGameFile->'$(TargetDir)%(Identity)')">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <TargetPath>%(Filename)%(Extension)</TargetPath>
+      </ContentWithTargetPath>
+    </ItemGroup>
+  </Target>
+
+</Project>

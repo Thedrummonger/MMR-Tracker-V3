@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MMR_Tracker_Frontend.PopoutPathfinder" Classes="tracker" Title="Path Finder" Width="500" Height="500"
+        MinWidth="320" MinHeight="240">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="5">
+    <Grid ColumnDefinitions="80,*,Auto">
+      <TextBlock Text="Start" VerticalAlignment="Center" />
+      <ComboBox x:Name="comboBox1" Grid.Column="1" HorizontalAlignment="Stretch" />
+      <Button x:Name="lblSwapPathfinder" Grid.Column="2" Click="Swap_Click" Margin="4,0,0,0" ToolTip.Tip="Swap start and destination" AutomationProperties.Name="Swap start and destination">
+        <PathIcon Width="16" Height="16" Data="M 4,0 L 0,4 L 3,4 L 3,13 L 5,13 L 5,4 L 8,4 Z M 12,16 L 8,12 L 11,12 L 11,3 L 13,3 L 13,12 L 16,12 Z" />
+      </Button>
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="80,*" Margin="0,4">
+      <TextBlock Text="Destination" VerticalAlignment="Center" />
+      <ComboBox x:Name="comboBox2" Grid.Column="1" HorizontalAlignment="Stretch" />
+    </Grid>
+    <ListBox x:Name="listBox1" Grid.Row="2" DoubleTapped="LBPathFinder_DoubleClick" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+    <Button Grid.Row="3" Content="Find Path" Click="btnFindpath_Click" HorizontalAlignment="Right" Margin="0,4,0,0" />
+  </Grid>
+</Window>
+

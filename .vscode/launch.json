@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Tracker",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build: frontend",
+      "program": "${workspaceFolder}/MMR Tracker Frontend/bin/Debug/net8.0/MMR Tracker Frontend.dll",
+      "cwd": "${workspaceFolder}/MMR Tracker Frontend/bin/Debug/net8.0",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    },
+    {
+      "name": "Web Server",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/WebServer/bin/Debug/net8.0/WebServer.dll",
+      "cwd": "${workspaceFolder}/WebServer/bin/Debug/net8.0",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}

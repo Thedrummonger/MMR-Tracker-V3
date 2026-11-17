@@ -1,0 +1,6772 @@
+{
+  "schemaVersion": 1,
+  "id": "minecraft-neoforge-ap",
+  "gameId": "minecraft-neoforge",
+  "name": "Minecraft (NeoForge Archipelago)",
+  "version": "2.2.0",
+  "areaOrder": [
+    "Menu",
+    "Overworld",
+    "The Nether",
+    "The End",
+    "Village",
+    "Pillager Outpost",
+    "Nether Fortress",
+    "Bastion Remnant",
+    "End City",
+    "Ocean Monument",
+    "Woodland Mansion",
+    "Ancient City",
+    "Trail Ruins",
+    "Trial Chambers",
+    "Sulfur Caves",
+    "Unvisited Biomes"
+  ],
+  "baseWorld": {
+    "items": [
+      {
+        "id": "Archery",
+        "name": "Archery",
+        "networkIds": [
+          "1"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Progressive Resource Crafting",
+        "name": "Progressive Resource Crafting",
+        "networkIds": [
+          "2"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Brewing",
+        "name": "Brewing",
+        "networkIds": [
+          "3"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Enchanting",
+        "name": "Enchanting",
+        "networkIds": [
+          "4"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Bucket",
+        "name": "Bucket",
+        "networkIds": [
+          "5"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Flint and Steel",
+        "name": "Flint and Steel",
+        "networkIds": [
+          "6"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Bed",
+        "name": "Bed",
+        "networkIds": [
+          "7"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Bottles",
+        "name": "Bottles",
+        "networkIds": [
+          "8"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Shield",
+        "name": "Shield",
+        "networkIds": [
+          "9"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Fishing Rod",
+        "name": "Fishing Rod",
+        "networkIds": [
+          "10"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Campfire",
+        "name": "Campfire",
+        "networkIds": [
+          "11"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Progressive Weapons",
+        "name": "Progressive Weapons",
+        "networkIds": [
+          "12"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Progressive Tools",
+        "name": "Progressive Tools",
+        "networkIds": [
+          "13"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Progressive Armor",
+        "name": "Progressive Armor",
+        "networkIds": [
+          "14"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "8 Netherite Scrap",
+        "name": "8 Netherite Scrap",
+        "networkIds": [
+          "15"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "8 Emeralds",
+        "name": "8 Emeralds",
+        "networkIds": [
+          "16"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "4 Emeralds",
+        "name": "4 Emeralds",
+        "networkIds": [
+          "17"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "Channeling Book",
+        "name": "Channeling Book",
+        "networkIds": [
+          "18"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Silk Touch Book",
+        "name": "Silk Touch Book",
+        "networkIds": [
+          "19"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Sharpness III Book",
+        "name": "Sharpness III Book",
+        "networkIds": [
+          "20"
+        ],
+        "tags": [
+          "item",
+          "useful"
+        ]
+      },
+      {
+        "id": "Piercing IV Book",
+        "name": "Piercing IV Book",
+        "networkIds": [
+          "21"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Looting III Book",
+        "name": "Looting III Book",
+        "networkIds": [
+          "22"
+        ],
+        "tags": [
+          "item",
+          "useful"
+        ]
+      },
+      {
+        "id": "Infinity Book",
+        "name": "Infinity Book",
+        "networkIds": [
+          "23"
+        ],
+        "tags": [
+          "item",
+          "useful"
+        ]
+      },
+      {
+        "id": "4 Diamond Ore",
+        "name": "4 Diamond Ore",
+        "networkIds": [
+          "24"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "16 Iron Ore",
+        "name": "16 Iron Ore",
+        "networkIds": [
+          "25"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "500 XP",
+        "name": "500 XP",
+        "networkIds": [
+          "26"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "100 XP",
+        "name": "100 XP",
+        "networkIds": [
+          "27"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "50 XP",
+        "name": "50 XP",
+        "networkIds": [
+          "28"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "3 Ender Pearls",
+        "name": "3 Ender Pearls",
+        "networkIds": [
+          "29"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "4 Lapis Lazuli",
+        "name": "4 Lapis Lazuli",
+        "networkIds": [
+          "30"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "16 Porkchops",
+        "name": "16 Porkchops",
+        "networkIds": [
+          "31"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "8 Gold Ore",
+        "name": "8 Gold Ore",
+        "networkIds": [
+          "32"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "Rotten Flesh",
+        "name": "Rotten Flesh",
+        "networkIds": [
+          "33"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "Single Arrow",
+        "name": "Single Arrow",
+        "networkIds": [
+          "34"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "32 Arrows",
+        "name": "32 Arrows",
+        "networkIds": [
+          "35"
+        ],
+        "tags": [
+          "item"
+        ]
+      },
+      {
+        "id": "Saddle",
+        "name": "Saddle",
+        "networkIds": [
+          "36"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Structure Compass (Village)",
+        "name": "Structure Compass (Village)",
+        "networkIds": [
+          "37"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Structure Compass (Pillager Outpost)",
+        "name": "Structure Compass (Pillager Outpost)",
+        "networkIds": [
+          "38"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Structure Compass (Nether Fortress)",
+        "name": "Structure Compass (Nether Fortress)",
+        "networkIds": [
+          "39"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Structure Compass (Bastion Remnant)",
+        "name": "Structure Compass (Bastion Remnant)",
+        "networkIds": [
+          "40"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Structure Compass (End City)",
+        "name": "Structure Compass (End City)",
+        "networkIds": [
+          "41"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Shulker Box",
+        "name": "Shulker Box",
+        "networkIds": [
+          "42"
+        ],
+        "tags": [
+          "item",
+          "useful"
+        ]
+      },
+      {
+        "id": "Dragon Egg Shard",
+        "name": "Dragon Egg Shard",
+        "networkIds": [
+          "43"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Spyglass",
+        "name": "Spyglass",
+        "networkIds": [
+          "44"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Lead",
+        "name": "Lead",
+        "networkIds": [
+          "45"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Bee Trap",
+        "name": "Bee Trap",
+        "networkIds": [
+          "46"
+        ],
+        "tags": [
+          "item",
+          "trap"
+        ]
+      },
+      {
+        "id": "Brush",
+        "name": "Brush",
+        "networkIds": [
+          "47"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Structure Compass (Ocean Monument)",
+        "name": "Structure Compass (Ocean Monument)",
+        "networkIds": [
+          "48"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Structure Compass (Woodland Mansion)",
+        "name": "Structure Compass (Woodland Mansion)",
+        "networkIds": [
+          "49"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Structure Compass (Ancient City)",
+        "name": "Structure Compass (Ancient City)",
+        "networkIds": [
+          "50"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Structure Compass (Trail Ruins)",
+        "name": "Structure Compass (Trail Ruins)",
+        "networkIds": [
+          "51"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Structure Compass (Trial Chambers)",
+        "name": "Structure Compass (Trial Chambers)",
+        "networkIds": [
+          "52"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Structure Compass (Sulfur Caves)",
+        "name": "Structure Compass (Sulfur Caves)",
+        "networkIds": [
+          "53"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      },
+      {
+        "id": "Structure Compass (Unvisited Biomes)",
+        "name": "Structure Compass (Unvisited Biomes)",
+        "networkIds": [
+          "54"
+        ],
+        "tags": [
+          "item",
+          "progression"
+        ]
+      }
+    ],
+    "areas": [
+      {
+        "id": "Menu",
+        "name": "Menu",
+        "isStart": true,
+        "locations": [],
+        "events": [
+          {
+            "id": "region:Menu"
+          }
+        ],
+        "entrances": [
+          {
+            "id": "New World",
+            "name": "New World",
+            "targetAreaId": "Overworld",
+            "canShuffle": false,
+            "requirement": {
+              "type": "constant",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "Overworld",
+        "name": "Overworld",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "Who is Cutting Onions?",
+            "name": "Who is Cutting Onions?",
+            "networkIds": [
+              "1"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Who is Cutting Onions?"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Oh Shiny",
+            "name": "Oh Shiny",
+            "networkIds": [
+              "2"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Oh Shiny"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Suit Up",
+            "name": "Suit Up",
+            "networkIds": [
+              "3"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Suit Up"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Very Very Frightening",
+            "name": "Very Very Frightening",
+            "networkIds": [
+              "4"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Very Very Frightening"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Hot Stuff",
+            "name": "Hot Stuff",
+            "networkIds": [
+              "5"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Hot Stuff"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Best Friends Forever",
+            "name": "Best Friends Forever",
+            "networkIds": [
+              "8"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Not Today, Thank You",
+            "name": "Not Today, Thank You",
+            "networkIds": [
+              "10"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Not Today, Thank You"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Isn't It Iron Pick",
+            "name": "Isn't It Iron Pick",
+            "networkIds": [
+              "11"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Isn't It Iron Pick"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Fishy Business",
+            "name": "Fishy Business",
+            "networkIds": [
+              "14"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Fishy Business"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Sniper Duel",
+            "name": "Sniper Duel",
+            "networkIds": [
+              "17"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Sniper Duel"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Bullseye",
+            "name": "Bullseye",
+            "networkIds": [
+              "21"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Bullseye"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Stone Age",
+            "name": "Stone Age",
+            "networkIds": [
+              "24"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Two Birds, One Arrow",
+            "name": "Two Birds, One Arrow",
+            "networkIds": [
+              "25"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Two Birds, One Arrow"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Getting an Upgrade",
+            "name": "Getting an Upgrade",
+            "networkIds": [
+              "28"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Getting an Upgrade"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Tactical Fishing",
+            "name": "Tactical Fishing",
+            "networkIds": [
+              "29"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Tactical Fishing"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Zombie Doctor",
+            "name": "Zombie Doctor",
+            "networkIds": [
+              "30"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Zombie Doctor"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Ice Bucket Challenge",
+            "name": "Ice Bucket Challenge",
+            "networkIds": [
+              "32"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Ice Bucket Challenge"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Take Aim",
+            "name": "Take Aim",
+            "networkIds": [
+              "36"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Take Aim"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Total Beelocation",
+            "name": "Total Beelocation",
+            "networkIds": [
+              "37"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Total Beelocation"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Arbalistic",
+            "name": "Arbalistic",
+            "networkIds": [
+              "38"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Arbalistic"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Acquire Hardware",
+            "name": "Acquire Hardware",
+            "networkIds": [
+              "40"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Acquire Hardware"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Cover Me with Diamonds",
+            "name": "Cover Me with Diamonds",
+            "networkIds": [
+              "42"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Cover Me with Diamonds"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Hired Help",
+            "name": "Hired Help",
+            "networkIds": [
+              "44"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Hired Help"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Sweet Dreams",
+            "name": "Sweet Dreams",
+            "networkIds": [
+              "46"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Sweet Dreams"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Adventure",
+            "name": "Adventure",
+            "networkIds": [
+              "48"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Enchanter",
+            "name": "Enchanter",
+            "networkIds": [
+              "50"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Enchanter"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Eye Spy",
+            "name": "Eye Spy",
+            "networkIds": [
+              "52"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Eye Spy"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Postmortal",
+            "name": "Postmortal",
+            "networkIds": [
+              "55"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Postmortal"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Monster Hunter",
+            "name": "Monster Hunter",
+            "networkIds": [
+              "56"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "A Seedy Place",
+            "name": "A Seedy Place",
+            "networkIds": [
+              "58"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Husbandry",
+            "name": "Husbandry",
+            "networkIds": [
+              "66"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Country Lode, Take Me Home",
+            "name": "Country Lode, Take Me Home",
+            "networkIds": [
+              "67"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Country Lode, Take Me Home"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Bee Our Guest",
+            "name": "Bee Our Guest",
+            "networkIds": [
+              "68"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Bee Our Guest"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Diamonds!",
+            "name": "Diamonds!",
+            "networkIds": [
+              "71"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Diamonds!"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Minecraft",
+            "name": "Minecraft",
+            "networkIds": [
+              "74"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Sticky Situation",
+            "name": "Sticky Situation",
+            "networkIds": [
+              "75"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Sticky Situation"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Ol' Betsy",
+            "name": "Ol' Betsy",
+            "networkIds": [
+              "76"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Ol' Betsy"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "The Parrots and the Bats",
+            "name": "The Parrots and the Bats",
+            "networkIds": [
+              "79"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Getting Wood",
+            "name": "Getting Wood",
+            "networkIds": [
+              "81"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Time to Mine!",
+            "name": "Time to Mine!",
+            "networkIds": [
+              "82"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Hot Topic",
+            "name": "Hot Topic",
+            "networkIds": [
+              "83"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Hot Topic"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Bake Bread",
+            "name": "Bake Bread",
+            "networkIds": [
+              "84"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "The Lie",
+            "name": "The Lie",
+            "networkIds": [
+              "85"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:The Lie"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "On a Rail",
+            "name": "On a Rail",
+            "networkIds": [
+              "86"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:On a Rail"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Time to Strike!",
+            "name": "Time to Strike!",
+            "networkIds": [
+              "87"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Cow Tipper",
+            "name": "Cow Tipper",
+            "networkIds": [
+              "88"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "When Pigs Fly",
+            "name": "When Pigs Fly",
+            "networkIds": [
+              "89"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:When Pigs Fly"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Overkill",
+            "name": "Overkill",
+            "networkIds": [
+              "90"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Overkill"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Librarian",
+            "name": "Librarian",
+            "networkIds": [
+              "91"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Librarian"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Wax On",
+            "name": "Wax On",
+            "networkIds": [
+              "93"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Wax On"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Wax Off",
+            "name": "Wax Off",
+            "networkIds": [
+              "94"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Wax Off"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Surge Protector",
+            "name": "Surge Protector",
+            "networkIds": [
+              "100"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Surge Protector"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Glow and Behold!",
+            "name": "Glow and Behold!",
+            "networkIds": [
+              "102"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Glow and Behold!"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Caves & Cliffs",
+            "name": "Caves & Cliffs",
+            "networkIds": [
+              "104"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Caves & Cliffs"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Birthday Song",
+            "name": "Birthday Song",
+            "networkIds": [
+              "108"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Birthday Song"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "You've Got a Friend in Me",
+            "name": "You've Got a Friend in Me",
+            "networkIds": [
+              "114"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:You've Got a Friend in Me"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Crafting a New Look",
+            "name": "Crafting a New Look",
+            "networkIds": [
+              "118"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Crafting a New Look"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Smithing with Style",
+            "name": "Smithing with Style",
+            "networkIds": [
+              "119"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Smithing with Style"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Respecting the Remnants",
+            "name": "Respecting the Remnants",
+            "networkIds": [
+              "120"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Respecting the Remnants"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Careful Restoration",
+            "name": "Careful Restoration",
+            "networkIds": [
+              "121"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Careful Restoration"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Crafters Crafting Crafters",
+            "name": "Crafters Crafting Crafters",
+            "networkIds": [
+              "131"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Crafters Crafting Crafters"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Lighten Up",
+            "name": "Lighten Up",
+            "networkIds": [
+              "132"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Lighten Up"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Stay Hydrated!",
+            "name": "Stay Hydrated!",
+            "networkIds": [
+              "135"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Stay Hydrated!"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Mob Kabob",
+            "name": "Mob Kabob",
+            "networkIds": [
+              "137"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Mob Kabob"
+            },
+            "tags": [
+              "advancement"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:Overworld"
+          },
+          {
+            "id": "location:Zombie Doctor",
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Zombie Doctor"
+            }
+          },
+          {
+            "id": "location:The Lie",
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:The Lie"
+            }
+          }
+        ],
+        "entrances": [
+          {
+            "id": "Nether Portal",
+            "name": "Nether Portal",
+            "targetAreaId": "The Nether",
+            "canShuffle": false,
+            "requirement": {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "item",
+                  "itemId": "Flint and Steel",
+                  "minimum": 1
+                },
+                {
+                  "type": "any",
+                  "terms": [
+                    {
+                      "type": "item",
+                      "itemId": "Bucket",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Tools",
+                      "minimum": 3
+                    }
+                  ]
+                },
+                {
+                  "type": "symbol",
+                  "symbolId": "has_iron_ingots"
+                }
+              ]
+            }
+          },
+          {
+            "id": "End Portal",
+            "name": "End Portal",
+            "targetAreaId": "The End",
+            "canShuffle": false,
+            "requirement": {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "symbol",
+                  "symbolId": "enter_stronghold"
+                },
+                {
+                  "type": "item",
+                  "itemId": "3 Ender Pearls",
+                  "minimum": 4
+                }
+              ]
+            }
+          },
+          {
+            "id": "Overworld Structure 1",
+            "name": "Overworld Structure 1",
+            "targetAreaId": "Structure entrance: Village",
+            "canShuffle": true,
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "can_adventure"
+            }
+          },
+          {
+            "id": "Overworld Structure 2",
+            "name": "Overworld Structure 2",
+            "targetAreaId": "Structure entrance: Pillager Outpost",
+            "canShuffle": true,
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "can_adventure"
+            }
+          },
+          {
+            "id": "Ocean",
+            "name": "Ocean",
+            "targetAreaId": "Ocean Monument",
+            "canShuffle": false,
+            "requirement": {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "symbol",
+                  "symbolId": "can_adventure"
+                },
+                {
+                  "type": "any",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "structure_compasses",
+                      "comparison": "equals",
+                      "value": {
+                        "type": "boolean",
+                        "value": false
+                      }
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Structure Compass (Ocean Monument)",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "Dark Forest",
+            "name": "Dark Forest",
+            "targetAreaId": "Woodland Mansion",
+            "canShuffle": false,
+            "requirement": {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "symbol",
+                  "symbolId": "can_adventure"
+                },
+                {
+                  "type": "any",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "structure_compasses",
+                      "comparison": "equals",
+                      "value": {
+                        "type": "boolean",
+                        "value": false
+                      }
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Structure Compass (Woodland Mansion)",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "Deep Dark",
+            "name": "Deep Dark",
+            "targetAreaId": "Ancient City",
+            "canShuffle": false,
+            "requirement": {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "symbol",
+                  "symbolId": "can_adventure"
+                },
+                {
+                  "type": "symbol",
+                  "symbolId": "has_iron_ingots"
+                },
+                {
+                  "type": "item",
+                  "itemId": "Progressive Tools",
+                  "minimum": 2
+                },
+                {
+                  "type": "any",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "structure_compasses",
+                      "comparison": "equals",
+                      "value": {
+                        "type": "boolean",
+                        "value": false
+                      }
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Structure Compass (Ancient City)",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "Ruins",
+            "name": "Ruins",
+            "targetAreaId": "Trail Ruins",
+            "canShuffle": false,
+            "requirement": {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "symbol",
+                  "symbolId": "can_adventure"
+                },
+                {
+                  "type": "any",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "structure_compasses",
+                      "comparison": "equals",
+                      "value": {
+                        "type": "boolean",
+                        "value": false
+                      }
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Structure Compass (Trail Ruins)",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "Underground",
+            "name": "Underground",
+            "targetAreaId": "Trial Chambers",
+            "canShuffle": false,
+            "requirement": {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "symbol",
+                  "symbolId": "can_adventure"
+                },
+                {
+                  "type": "item",
+                  "itemId": "Progressive Tools",
+                  "minimum": 1
+                },
+                {
+                  "type": "any",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "structure_compasses",
+                      "comparison": "equals",
+                      "value": {
+                        "type": "boolean",
+                        "value": false
+                      }
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Structure Compass (Trial Chambers)",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "Sulfur Spring",
+            "name": "Sulfur Spring",
+            "targetAreaId": "Sulfur Caves",
+            "canShuffle": false,
+            "requirement": {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "symbol",
+                  "symbolId": "can_adventure"
+                },
+                {
+                  "type": "item",
+                  "itemId": "Progressive Tools",
+                  "minimum": 1
+                },
+                {
+                  "type": "any",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "structure_compasses",
+                      "comparison": "equals",
+                      "value": {
+                        "type": "boolean",
+                        "value": false
+                      }
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Structure Compass (Sulfur Caves)",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "Biome Discovery",
+            "name": "Biome Discovery",
+            "targetAreaId": "Unvisited Biomes",
+            "canShuffle": false,
+            "requirement": {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "symbol",
+                  "symbolId": "can_adventure"
+                },
+                {
+                  "type": "any",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "structure_compasses",
+                      "comparison": "equals",
+                      "value": {
+                        "type": "boolean",
+                        "value": false
+                      }
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Structure Compass (Unvisited Biomes)",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "The Nether",
+        "name": "The Nether",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "Hot Tourist Destinations",
+            "name": "Hot Tourist Destinations",
+            "networkIds": [
+              "15"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Hot Tourist Destinations"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "This Boat Has Legs",
+            "name": "This Boat Has Legs",
+            "networkIds": [
+              "16"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:This Boat Has Legs"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Nether",
+            "name": "Nether",
+            "networkIds": [
+              "18"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "We Need to Go Deeper",
+            "name": "We Need to Go Deeper",
+            "networkIds": [
+              "26"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Not Quite \"Nine\" Lives",
+            "name": "Not Quite \"Nine\" Lives",
+            "networkIds": [
+              "41"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Not Quite \"Nine\" Lives"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Return to Sender",
+            "name": "Return to Sender",
+            "networkIds": [
+              "45"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Hidden in the Depths",
+            "name": "Hidden in the Depths",
+            "networkIds": [
+              "61"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Hidden in the Depths"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Subspace Bubble",
+            "name": "Subspace Bubble",
+            "networkIds": [
+              "65"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Subspace Bubble"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Uneasy Alliance",
+            "name": "Uneasy Alliance",
+            "networkIds": [
+              "70"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Uneasy Alliance"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Is It a Balloon?",
+            "name": "Is It a Balloon?",
+            "networkIds": [
+              "98"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Is It a Balloon?"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Feels Like Home",
+            "name": "Feels Like Home",
+            "networkIds": [
+              "105"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Feels Like Home"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "The Power of Books",
+            "name": "The Power of Books",
+            "networkIds": [
+              "122"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:The Power of Books"
+            },
+            "tags": [
+              "advancement"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:The Nether"
+          },
+          {
+            "id": "location:Hidden in the Depths",
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Hidden in the Depths"
+            }
+          }
+        ],
+        "entrances": [
+          {
+            "id": "Nether Structure 1",
+            "name": "Nether Structure 1",
+            "targetAreaId": "Structure entrance: Nether Fortress",
+            "canShuffle": true,
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "can_adventure"
+            }
+          },
+          {
+            "id": "Nether Structure 2",
+            "name": "Nether Structure 2",
+            "targetAreaId": "Structure entrance: Bastion Remnant",
+            "canShuffle": true,
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "can_adventure"
+            }
+          }
+        ]
+      },
+      {
+        "id": "The End",
+        "name": "The End",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "Free the End",
+            "name": "Free the End",
+            "networkIds": [
+              "6"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Free the End"
+            },
+            "tags": [
+              "advancement",
+              "ender_dragon"
+            ]
+          },
+          {
+            "id": "The Next Generation",
+            "name": "The Next Generation",
+            "networkIds": [
+              "13"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:The Next Generation"
+            },
+            "tags": [
+              "advancement",
+              "ender_dragon"
+            ]
+          },
+          {
+            "id": "Remote Getaway",
+            "name": "Remote Getaway",
+            "networkIds": [
+              "33"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "The End... Again...",
+            "name": "The End... Again...",
+            "networkIds": [
+              "39"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:The End... Again..."
+            },
+            "tags": [
+              "advancement",
+              "ender_dragon"
+            ]
+          },
+          {
+            "id": "You Need a Mint",
+            "name": "You Need a Mint",
+            "networkIds": [
+              "47"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:You Need a Mint"
+            },
+            "tags": [
+              "advancement",
+              "ender_dragon"
+            ]
+          },
+          {
+            "id": "The End",
+            "name": "The End",
+            "networkIds": [
+              "53"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "The End?",
+            "name": "The End?",
+            "networkIds": [
+              "78"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Is It a Plane?",
+            "name": "Is It a Plane?",
+            "networkIds": [
+              "99"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Is It a Plane?"
+            },
+            "tags": [
+              "advancement",
+              "ender_dragon"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:The End"
+          },
+          {
+            "id": "Ender Dragon",
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Ender Dragon"
+            }
+          }
+        ],
+        "entrances": [
+          {
+            "id": "The End Structure",
+            "name": "The End Structure",
+            "targetAreaId": "Structure entrance: End City",
+            "canShuffle": true,
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "can_adventure"
+            }
+          }
+        ]
+      },
+      {
+        "id": "Village",
+        "name": "Village",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "Hero of the Village",
+            "name": "Hero of the Village",
+            "networkIds": [
+              "60"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Hero of the Village"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "A Balanced Diet",
+            "name": "A Balanced Diet",
+            "networkIds": [
+              "64"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:A Balanced Diet"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "What a Deal!",
+            "name": "What a Deal!",
+            "networkIds": [
+              "69"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "A Complete Catalogue",
+            "name": "A Complete Catalogue",
+            "networkIds": [
+              "80"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Star Trader",
+            "name": "Star Trader",
+            "networkIds": [
+              "107"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Star Trader"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:Village"
+          },
+          {
+            "id": "location:Hero of the Village",
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Hero of the Village"
+            }
+          }
+        ],
+        "entrances": []
+      },
+      {
+        "id": "Pillager Outpost",
+        "name": "Pillager Outpost",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "Who's the Pillager Now?",
+            "name": "Who's the Pillager Now?",
+            "networkIds": [
+              "27"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Who's the Pillager Now?"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Voluntary Exile",
+            "name": "Voluntary Exile",
+            "networkIds": [
+              "51"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Voluntary Exile"
+            },
+            "tags": [
+              "advancement"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:Pillager Outpost"
+          }
+        ],
+        "entrances": []
+      },
+      {
+        "id": "Nether Fortress",
+        "name": "Nether Fortress",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "A Furious Cocktail",
+            "name": "A Furious Cocktail",
+            "networkIds": [
+              "7"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:A Furious Cocktail"
+            },
+            "tags": [
+              "advancement",
+              "hard",
+              "wither"
+            ]
+          },
+          {
+            "id": "Bring Home the Beacon",
+            "name": "Bring Home the Beacon",
+            "networkIds": [
+              "9"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Bring Home the Beacon"
+            },
+            "tags": [
+              "advancement",
+              "wither"
+            ]
+          },
+          {
+            "id": "Local Brewery",
+            "name": "Local Brewery",
+            "networkIds": [
+              "12"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Local Brewery"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "How Did We Get Here?",
+            "name": "How Did We Get Here?",
+            "networkIds": [
+              "20"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:How Did We Get Here?"
+            },
+            "tags": [
+              "advancement",
+              "unreasonable",
+              "wither"
+            ]
+          },
+          {
+            "id": "Spooky Scary Skeleton",
+            "name": "Spooky Scary Skeleton",
+            "networkIds": [
+              "22"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Spooky Scary Skeleton"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Into Fire",
+            "name": "Into Fire",
+            "networkIds": [
+              "34"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Into Fire"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Beaconator",
+            "name": "Beaconator",
+            "networkIds": [
+              "62"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Beaconator"
+            },
+            "tags": [
+              "advancement",
+              "hard",
+              "wither"
+            ]
+          },
+          {
+            "id": "Withering Heights",
+            "name": "Withering Heights",
+            "networkIds": [
+              "63"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Withering Heights"
+            },
+            "tags": [
+              "advancement",
+              "wither"
+            ]
+          },
+          {
+            "id": "A Terrible Fortress",
+            "name": "A Terrible Fortress",
+            "networkIds": [
+              "72"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:Nether Fortress"
+          },
+          {
+            "id": "location:Bring Home the Beacon",
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Bring Home the Beacon"
+            }
+          },
+          {
+            "id": "Blaze Rods",
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Blaze Rods"
+            }
+          },
+          {
+            "id": "Wither",
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Wither"
+            }
+          }
+        ],
+        "entrances": []
+      },
+      {
+        "id": "Bastion Remnant",
+        "name": "Bastion Remnant",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "War Pigs",
+            "name": "War Pigs",
+            "networkIds": [
+              "35"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:War Pigs"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Serious Dedication",
+            "name": "Serious Dedication",
+            "networkIds": [
+              "54"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Serious Dedication"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Those Were the Days",
+            "name": "Those Were the Days",
+            "networkIds": [
+              "59"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Cover Me in Debris",
+            "name": "Cover Me in Debris",
+            "networkIds": [
+              "77"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Cover Me in Debris"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Overpowered",
+            "name": "Overpowered",
+            "networkIds": [
+              "92"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Overpowered"
+            },
+            "tags": [
+              "advancement"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:Bastion Remnant"
+          },
+          {
+            "id": "location:Overpowered",
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Overpowered"
+            }
+          }
+        ],
+        "entrances": []
+      },
+      {
+        "id": "End City",
+        "name": "End City",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "Great View From Up Here",
+            "name": "Great View From Up Here",
+            "networkIds": [
+              "19"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Great View From Up Here"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "The City at the End of the Game",
+            "name": "The City at the End of the Game",
+            "networkIds": [
+              "31"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Sky's the Limit",
+            "name": "Sky's the Limit",
+            "networkIds": [
+              "43"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Sky's the Limit"
+            },
+            "tags": [
+              "advancement"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:End City"
+          }
+        ],
+        "entrances": []
+      },
+      {
+        "id": "Ocean Monument",
+        "name": "Ocean Monument",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "A Throwaway Joke",
+            "name": "A Throwaway Joke",
+            "networkIds": [
+              "73"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:A Throwaway Joke"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Smells Interesting",
+            "name": "Smells Interesting",
+            "networkIds": [
+              "115"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Smells Interesting"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Little Sniffs",
+            "name": "Little Sniffs",
+            "networkIds": [
+              "116"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Little Sniffs"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Planting the Past",
+            "name": "Planting the Past",
+            "networkIds": [
+              "117"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Planting the Past"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:Ocean Monument"
+          }
+        ],
+        "entrances": []
+      },
+      {
+        "id": "Woodland Mansion",
+        "name": "Woodland Mansion",
+        "isStart": false,
+        "locations": [],
+        "events": [
+          {
+            "id": "region:Woodland Mansion"
+          }
+        ],
+        "entrances": []
+      },
+      {
+        "id": "Ancient City",
+        "name": "Ancient City",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "It Spreads",
+            "name": "It Spreads",
+            "networkIds": [
+              "110"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:It Spreads"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Sneak 100",
+            "name": "Sneak 100",
+            "networkIds": [
+              "111"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Sneak 100"
+            },
+            "tags": [
+              "advancement"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:Ancient City"
+          }
+        ],
+        "entrances": []
+      },
+      {
+        "id": "Trail Ruins",
+        "name": "Trail Ruins",
+        "isStart": false,
+        "locations": [],
+        "events": [
+          {
+            "id": "region:Trail Ruins"
+          }
+        ],
+        "entrances": []
+      },
+      {
+        "id": "Trial Chambers",
+        "name": "Trial Chambers",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "Minecraft: Trial(s) Edition",
+            "name": "Minecraft: Trial(s) Edition",
+            "networkIds": [
+              "127"
+            ],
+            "requirement": {
+              "type": "constant",
+              "value": true
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Under Lock and Key",
+            "name": "Under Lock and Key",
+            "networkIds": [
+              "128"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Under Lock and Key"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Blowback",
+            "name": "Blowback",
+            "networkIds": [
+              "129"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Blowback"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Who Needs Rockets?",
+            "name": "Who Needs Rockets?",
+            "networkIds": [
+              "130"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Who Needs Rockets?"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Over-Overkill",
+            "name": "Over-Overkill",
+            "networkIds": [
+              "133"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Over-Overkill"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Revaulting",
+            "name": "Revaulting",
+            "networkIds": [
+              "134"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Revaulting"
+            },
+            "tags": [
+              "advancement"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:Trial Chambers"
+          },
+          {
+            "id": "location:Over-Overkill",
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Over-Overkill"
+            }
+          }
+        ],
+        "entrances": []
+      },
+      {
+        "id": "Sulfur Caves",
+        "name": "Sulfur Caves",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "Uh Oh",
+            "name": "Uh Oh",
+            "networkIds": [
+              "138"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Uh Oh"
+            },
+            "tags": [
+              "advancement"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:Sulfur Caves"
+          }
+        ],
+        "entrances": []
+      },
+      {
+        "id": "Unvisited Biomes",
+        "name": "Unvisited Biomes",
+        "isStart": false,
+        "locations": [
+          {
+            "id": "Two by Two",
+            "name": "Two by Two",
+            "networkIds": [
+              "23"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Two by Two"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Monsters Hunted",
+            "name": "Monsters Hunted",
+            "networkIds": [
+              "49"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Monsters Hunted"
+            },
+            "tags": [
+              "advancement",
+              "hard",
+              "ender_dragon",
+              "wither"
+            ]
+          },
+          {
+            "id": "Adventuring Time",
+            "name": "Adventuring Time",
+            "networkIds": [
+              "57"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Adventuring Time"
+            },
+            "tags": [
+              "advancement",
+              "unreasonable"
+            ]
+          },
+          {
+            "id": "The Cutest Predator",
+            "name": "The Cutest Predator",
+            "networkIds": [
+              "95"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:The Cutest Predator"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Is It a Bird?",
+            "name": "Is It a Bird?",
+            "networkIds": [
+              "97"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Is It a Bird?"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "The Healing Power of Friendship",
+            "name": "The Healing Power of Friendship",
+            "networkIds": [
+              "96"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:The Healing Power of Friendship"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Light as a Rabbit",
+            "name": "Light as a Rabbit",
+            "networkIds": [
+              "101"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Light as a Rabbit"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Whatever Floats Your Goat!",
+            "name": "Whatever Floats Your Goat!",
+            "networkIds": [
+              "103"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Whatever Floats Your Goat!"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Sound of Music",
+            "name": "Sound of Music",
+            "networkIds": [
+              "106"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Sound of Music"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Bukkit Bukkit",
+            "name": "Bukkit Bukkit",
+            "networkIds": [
+              "109"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Bukkit Bukkit"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "When the Squad Hops into Town",
+            "name": "When the Squad Hops into Town",
+            "networkIds": [
+              "112"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:When the Squad Hops into Town"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "With Our Powers Combined!",
+            "name": "With Our Powers Combined!",
+            "networkIds": [
+              "113"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:With Our Powers Combined!"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Isn't It Scute?",
+            "name": "Isn't It Scute?",
+            "networkIds": [
+              "123"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Isn't It Scute?"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Shear Brilliance",
+            "name": "Shear Brilliance",
+            "networkIds": [
+              "124"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Shear Brilliance"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "Good as New",
+            "name": "Good as New",
+            "networkIds": [
+              "125"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Good as New"
+            },
+            "tags": [
+              "advancement"
+            ]
+          },
+          {
+            "id": "The Whole Pack",
+            "name": "The Whole Pack",
+            "networkIds": [
+              "126"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:The Whole Pack"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          },
+          {
+            "id": "Heart Transplanter",
+            "name": "Heart Transplanter",
+            "networkIds": [
+              "136"
+            ],
+            "requirement": {
+              "type": "symbol",
+              "symbolId": "rule:Heart Transplanter"
+            },
+            "tags": [
+              "advancement",
+              "hard"
+            ]
+          }
+        ],
+        "events": [
+          {
+            "id": "region:Unvisited Biomes"
+          }
+        ],
+        "entrances": []
+      },
+      {
+        "id": "Structure entrance: Village",
+        "name": "Structure entrance: Village",
+        "entrances": [
+          {
+            "id": "Enter Village",
+            "name": "Enter Village",
+            "targetAreaId": "Village",
+            "requirement": {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "option",
+                  "optionId": "structure_compasses",
+                  "comparison": "equals",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "type": "item",
+                  "itemId": "Structure Compass (Village)",
+                  "minimum": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "Structure entrance: Pillager Outpost",
+        "name": "Structure entrance: Pillager Outpost",
+        "entrances": [
+          {
+            "id": "Enter Pillager Outpost",
+            "name": "Enter Pillager Outpost",
+            "targetAreaId": "Pillager Outpost",
+            "requirement": {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "option",
+                  "optionId": "structure_compasses",
+                  "comparison": "equals",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "type": "item",
+                  "itemId": "Structure Compass (Pillager Outpost)",
+                  "minimum": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "Structure entrance: Nether Fortress",
+        "name": "Structure entrance: Nether Fortress",
+        "entrances": [
+          {
+            "id": "Enter Nether Fortress",
+            "name": "Enter Nether Fortress",
+            "targetAreaId": "Nether Fortress",
+            "requirement": {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "option",
+                  "optionId": "structure_compasses",
+                  "comparison": "equals",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "type": "item",
+                  "itemId": "Structure Compass (Nether Fortress)",
+                  "minimum": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "Structure entrance: Bastion Remnant",
+        "name": "Structure entrance: Bastion Remnant",
+        "entrances": [
+          {
+            "id": "Enter Bastion Remnant",
+            "name": "Enter Bastion Remnant",
+            "targetAreaId": "Bastion Remnant",
+            "requirement": {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "option",
+                  "optionId": "structure_compasses",
+                  "comparison": "equals",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "type": "item",
+                  "itemId": "Structure Compass (Bastion Remnant)",
+                  "minimum": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "Structure entrance: End City",
+        "name": "Structure entrance: End City",
+        "entrances": [
+          {
+            "id": "Enter End City",
+            "name": "Enter End City",
+            "targetAreaId": "End City",
+            "requirement": {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "option",
+                  "optionId": "structure_compasses",
+                  "comparison": "equals",
+                  "value": {
+                    "type": "boolean",
+                    "value": false
+                  }
+                },
+                {
+                  "type": "item",
+                  "itemId": "Structure Compass (End City)",
+                  "minimum": 1
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "options": [
+    {
+      "type": "number",
+      "id": "advancement_goal",
+      "name": "Advancement Goal",
+      "default": 40,
+      "minimum": 0,
+      "maximum": 138
+    },
+    {
+      "type": "number",
+      "id": "egg_shards_required",
+      "name": "Dragon Egg Shards Required",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 50
+    },
+    {
+      "type": "choice",
+      "id": "required_bosses",
+      "name": "Required Bosses",
+      "default": "ender_dragon",
+      "choices": [
+        {
+          "value": "none",
+          "name": "None"
+        },
+        {
+          "value": "ender_dragon",
+          "name": "Ender Dragon"
+        },
+        {
+          "value": "wither",
+          "name": "Wither"
+        },
+        {
+          "value": "both",
+          "name": "Both"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "id": "combat_difficulty",
+      "name": "Combat Difficulty",
+      "default": "normal",
+      "choices": [
+        {
+          "value": "easy",
+          "name": "Easy"
+        },
+        {
+          "value": "normal",
+          "name": "Normal"
+        },
+        {
+          "value": "hard",
+          "name": "Hard"
+        }
+      ]
+    },
+    {
+      "type": "boolean",
+      "id": "structure_compasses",
+      "name": "Require Structure Compasses",
+      "default": true
+    },
+    {
+      "type": "boolean",
+      "id": "death_link",
+      "name": "DeathLink (Bed Required for Adventure)",
+      "default": false
+    }
+  ],
+  "symbols": {
+    "has_iron_ingots": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Resource Crafting",
+          "minimum": 1
+        }
+      ]
+    },
+    "has_copper_ingots": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Resource Crafting",
+          "minimum": 1
+        }
+      ]
+    },
+    "has_gold_ingots": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Progressive Resource Crafting",
+          "minimum": 1
+        },
+        {
+          "type": "any",
+          "terms": [
+            {
+              "type": "item",
+              "itemId": "Progressive Tools",
+              "minimum": 2
+            },
+            {
+              "type": "event",
+              "eventId": "region:The Nether",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    "has_diamond_pickaxe": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 3
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "craft_crossbow": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Archery",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "has_bottle": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Bottles",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Resource Crafting",
+          "minimum": 1
+        }
+      ]
+    },
+    "has_spyglass": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_copper_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Spyglass",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        }
+      ]
+    },
+    "can_enchant": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Enchanting",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_diamond_pickaxe"
+        }
+      ]
+    },
+    "can_use_anvil": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Enchanting",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Resource Crafting",
+          "minimum": 2
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "fortress_loot": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "event",
+          "eventId": "region:Nether Fortress",
+          "required": true
+        },
+        {
+          "type": "symbol",
+          "symbolId": "basic_combat"
+        }
+      ]
+    },
+    "can_excavate": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_copper_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Brush",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        }
+      ]
+    },
+    "can_brew_potions": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "event",
+          "eventId": "Blaze Rods",
+          "required": true
+        },
+        {
+          "type": "item",
+          "itemId": "Brewing",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_bottle"
+        }
+      ]
+    },
+    "can_piglin_trade": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_gold_ingots"
+        },
+        {
+          "type": "any",
+          "terms": [
+            {
+              "type": "event",
+              "eventId": "region:The Nether",
+              "required": true
+            },
+            {
+              "type": "event",
+              "eventId": "region:Bastion Remnant",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    "enter_stronghold": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "event",
+          "eventId": "Blaze Rods",
+          "required": true
+        },
+        {
+          "type": "item",
+          "itemId": "Brewing",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "3 Ender Pearls",
+          "minimum": 1
+        }
+      ]
+    },
+    "can_adventure": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "option",
+              "optionId": "combat_difficulty",
+              "comparison": "equals",
+              "value": {
+                "type": "choice",
+                "value": "easy"
+              }
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Weapons",
+              "minimum": 2
+            },
+            {
+              "type": "symbol",
+              "symbolId": "has_iron_ingots"
+            },
+            {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "option",
+                  "optionId": "death_link",
+                  "comparison": "notEquals",
+                  "value": {
+                    "type": "boolean",
+                    "value": true
+                  }
+                },
+                {
+                  "type": "item",
+                  "itemId": "Bed",
+                  "minimum": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "option",
+              "optionId": "combat_difficulty",
+              "comparison": "notEquals",
+              "value": {
+                "type": "choice",
+                "value": "easy"
+              }
+            },
+            {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "option",
+                  "optionId": "combat_difficulty",
+                  "comparison": "equals",
+                  "value": {
+                    "type": "choice",
+                    "value": "hard"
+                  }
+                },
+                {
+                  "type": "all",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "combat_difficulty",
+                      "comparison": "notEquals",
+                      "value": {
+                        "type": "choice",
+                        "value": "hard"
+                      }
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Weapons",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "any",
+                      "terms": [
+                        {
+                          "type": "option",
+                          "optionId": "death_link",
+                          "comparison": "notEquals",
+                          "value": {
+                            "type": "boolean",
+                            "value": true
+                          }
+                        },
+                        {
+                          "type": "item",
+                          "itemId": "Bed",
+                          "minimum": 1
+                        }
+                      ]
+                    },
+                    {
+                      "type": "any",
+                      "terms": [
+                        {
+                          "type": "item",
+                          "itemId": "Progressive Resource Crafting",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "item",
+                          "itemId": "Campfire",
+                          "minimum": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "basic_combat": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "option",
+              "optionId": "combat_difficulty",
+              "comparison": "equals",
+              "value": {
+                "type": "choice",
+                "value": "easy"
+              }
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Weapons",
+              "minimum": 2
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Armor",
+              "minimum": 1
+            },
+            {
+              "type": "item",
+              "itemId": "Shield",
+              "minimum": 1
+            },
+            {
+              "type": "symbol",
+              "symbolId": "has_iron_ingots"
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "option",
+              "optionId": "combat_difficulty",
+              "comparison": "notEquals",
+              "value": {
+                "type": "choice",
+                "value": "easy"
+              }
+            },
+            {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "option",
+                  "optionId": "combat_difficulty",
+                  "comparison": "equals",
+                  "value": {
+                    "type": "choice",
+                    "value": "hard"
+                  }
+                },
+                {
+                  "type": "all",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "combat_difficulty",
+                      "comparison": "notEquals",
+                      "value": {
+                        "type": "choice",
+                        "value": "hard"
+                      }
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Weapons",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "any",
+                      "terms": [
+                        {
+                          "type": "item",
+                          "itemId": "Progressive Armor",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "item",
+                          "itemId": "Shield",
+                          "minimum": 1
+                        }
+                      ]
+                    },
+                    {
+                      "type": "symbol",
+                      "symbolId": "has_iron_ingots"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ominous_vaults": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "option",
+              "optionId": "combat_difficulty",
+              "comparison": "equals",
+              "value": {
+                "type": "choice",
+                "value": "easy"
+              }
+            },
+            {
+              "type": "event",
+              "eventId": "region:Pillager Outpost",
+              "required": true
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Weapons",
+              "minimum": 3
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Armor",
+              "minimum": 2
+            },
+            {
+              "type": "item",
+              "itemId": "Shield",
+              "minimum": 1
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Tools",
+              "minimum": 2
+            },
+            {
+              "type": "symbol",
+              "symbolId": "has_iron_ingots"
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "option",
+              "optionId": "combat_difficulty",
+              "comparison": "notEquals",
+              "value": {
+                "type": "choice",
+                "value": "easy"
+              }
+            },
+            {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "all",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "combat_difficulty",
+                      "comparison": "equals",
+                      "value": {
+                        "type": "choice",
+                        "value": "hard"
+                      }
+                    },
+                    {
+                      "type": "event",
+                      "eventId": "region:Pillager Outpost",
+                      "required": true
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Weapons",
+                      "minimum": 2
+                    },
+                    {
+                      "type": "symbol",
+                      "symbolId": "has_iron_ingots"
+                    },
+                    {
+                      "type": "any",
+                      "terms": [
+                        {
+                          "type": "item",
+                          "itemId": "Progressive Armor",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "item",
+                          "itemId": "Shield",
+                          "minimum": 1
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "all",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "combat_difficulty",
+                      "comparison": "notEquals",
+                      "value": {
+                        "type": "choice",
+                        "value": "hard"
+                      }
+                    },
+                    {
+                      "type": "event",
+                      "eventId": "region:Pillager Outpost",
+                      "required": true
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Weapons",
+                      "minimum": 2
+                    },
+                    {
+                      "type": "symbol",
+                      "symbolId": "has_iron_ingots"
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Armor",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Shield",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "complete_raid": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "option",
+              "optionId": "combat_difficulty",
+              "comparison": "equals",
+              "value": {
+                "type": "choice",
+                "value": "easy"
+              }
+            },
+            {
+              "type": "event",
+              "eventId": "region:Village",
+              "required": true
+            },
+            {
+              "type": "event",
+              "eventId": "region:Pillager Outpost",
+              "required": true
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Weapons",
+              "minimum": 3
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Armor",
+              "minimum": 2
+            },
+            {
+              "type": "item",
+              "itemId": "Shield",
+              "minimum": 1
+            },
+            {
+              "type": "item",
+              "itemId": "Archery",
+              "minimum": 1
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Tools",
+              "minimum": 2
+            },
+            {
+              "type": "symbol",
+              "symbolId": "has_iron_ingots"
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "option",
+              "optionId": "combat_difficulty",
+              "comparison": "notEquals",
+              "value": {
+                "type": "choice",
+                "value": "easy"
+              }
+            },
+            {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "all",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "combat_difficulty",
+                      "comparison": "equals",
+                      "value": {
+                        "type": "choice",
+                        "value": "hard"
+                      }
+                    },
+                    {
+                      "type": "event",
+                      "eventId": "region:Village",
+                      "required": true
+                    },
+                    {
+                      "type": "event",
+                      "eventId": "region:Pillager Outpost",
+                      "required": true
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Weapons",
+                      "minimum": 2
+                    },
+                    {
+                      "type": "symbol",
+                      "symbolId": "has_iron_ingots"
+                    },
+                    {
+                      "type": "any",
+                      "terms": [
+                        {
+                          "type": "item",
+                          "itemId": "Progressive Armor",
+                          "minimum": 1
+                        },
+                        {
+                          "type": "item",
+                          "itemId": "Shield",
+                          "minimum": 1
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "all",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "combat_difficulty",
+                      "comparison": "notEquals",
+                      "value": {
+                        "type": "choice",
+                        "value": "hard"
+                      }
+                    },
+                    {
+                      "type": "event",
+                      "eventId": "region:Village",
+                      "required": true
+                    },
+                    {
+                      "type": "event",
+                      "eventId": "region:Pillager Outpost",
+                      "required": true
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Weapons",
+                      "minimum": 2
+                    },
+                    {
+                      "type": "symbol",
+                      "symbolId": "has_iron_ingots"
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Armor",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Shield",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "can_kill_wither": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "option",
+              "optionId": "combat_difficulty",
+              "comparison": "equals",
+              "value": {
+                "type": "choice",
+                "value": "easy"
+              }
+            },
+            {
+              "type": "symbol",
+              "symbolId": "fortress_loot"
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Weapons",
+              "minimum": 3
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Armor",
+              "minimum": 2
+            },
+            {
+              "type": "symbol",
+              "symbolId": "can_brew_potions"
+            },
+            {
+              "type": "symbol",
+              "symbolId": "can_enchant"
+            },
+            {
+              "type": "item",
+              "itemId": "Archery",
+              "minimum": 1
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "option",
+              "optionId": "combat_difficulty",
+              "comparison": "notEquals",
+              "value": {
+                "type": "choice",
+                "value": "easy"
+              }
+            },
+            {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "all",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "combat_difficulty",
+                      "comparison": "equals",
+                      "value": {
+                        "type": "choice",
+                        "value": "hard"
+                      }
+                    },
+                    {
+                      "type": "symbol",
+                      "symbolId": "fortress_loot"
+                    },
+                    {
+                      "type": "any",
+                      "terms": [
+                        {
+                          "type": "all",
+                          "terms": [
+                            {
+                              "type": "item",
+                              "itemId": "Progressive Weapons",
+                              "minimum": 3
+                            },
+                            {
+                              "type": "item",
+                              "itemId": "Progressive Armor",
+                              "minimum": 2
+                            },
+                            {
+                              "type": "symbol",
+                              "symbolId": "can_brew_potions"
+                            },
+                            {
+                              "type": "symbol",
+                              "symbolId": "can_enchant"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "event",
+                          "eventId": "region:The Nether",
+                          "required": true
+                        },
+                        {
+                          "type": "event",
+                          "eventId": "region:The End",
+                          "required": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "all",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "combat_difficulty",
+                      "comparison": "notEquals",
+                      "value": {
+                        "type": "choice",
+                        "value": "hard"
+                      }
+                    },
+                    {
+                      "type": "symbol",
+                      "symbolId": "fortress_loot"
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Weapons",
+                      "minimum": 3
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Armor",
+                      "minimum": 2
+                    },
+                    {
+                      "type": "symbol",
+                      "symbolId": "can_brew_potions"
+                    },
+                    {
+                      "type": "symbol",
+                      "symbolId": "can_enchant"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "can_respawn_ender_dragon": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "event",
+          "eventId": "region:The Nether",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:The End",
+          "required": true
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Resource Crafting",
+          "minimum": 1
+        }
+      ]
+    },
+    "can_kill_ender_dragon": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "option",
+              "optionId": "combat_difficulty",
+              "comparison": "equals",
+              "value": {
+                "type": "choice",
+                "value": "easy"
+              }
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Weapons",
+              "minimum": 3
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Armor",
+              "minimum": 2
+            },
+            {
+              "type": "item",
+              "itemId": "Archery",
+              "minimum": 1
+            },
+            {
+              "type": "symbol",
+              "symbolId": "can_brew_potions"
+            },
+            {
+              "type": "symbol",
+              "symbolId": "can_enchant"
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "option",
+              "optionId": "combat_difficulty",
+              "comparison": "notEquals",
+              "value": {
+                "type": "choice",
+                "value": "easy"
+              }
+            },
+            {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "all",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "combat_difficulty",
+                      "comparison": "equals",
+                      "value": {
+                        "type": "choice",
+                        "value": "hard"
+                      }
+                    },
+                    {
+                      "type": "any",
+                      "terms": [
+                        {
+                          "type": "all",
+                          "terms": [
+                            {
+                              "type": "item",
+                              "itemId": "Progressive Weapons",
+                              "minimum": 2
+                            },
+                            {
+                              "type": "item",
+                              "itemId": "Progressive Armor",
+                              "minimum": 1
+                            }
+                          ]
+                        },
+                        {
+                          "type": "all",
+                          "terms": [
+                            {
+                              "type": "item",
+                              "itemId": "Progressive Weapons",
+                              "minimum": 1
+                            },
+                            {
+                              "type": "item",
+                              "itemId": "Bed",
+                              "minimum": 1
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "all",
+                  "terms": [
+                    {
+                      "type": "option",
+                      "optionId": "combat_difficulty",
+                      "comparison": "notEquals",
+                      "value": {
+                        "type": "choice",
+                        "value": "hard"
+                      }
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Weapons",
+                      "minimum": 2
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Progressive Armor",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "item",
+                      "itemId": "Archery",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overworld_villager": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "event",
+          "eventId": "location:Zombie Doctor",
+          "required": true
+        },
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "event",
+              "eventId": "region:Village",
+              "required": true
+            },
+            {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "entranceArea",
+                  "entranceId": "Overworld Structure 1",
+                  "areaId": "Structure entrance: Village"
+                },
+                {
+                  "type": "entranceArea",
+                  "entranceId": "Overworld Structure 2",
+                  "areaId": "Structure entrance: Village"
+                },
+                {
+                  "type": "all",
+                  "terms": [
+                    {
+                      "type": "symbol",
+                      "symbolId": "has_diamond_pickaxe"
+                    },
+                    {
+                      "type": "any",
+                      "terms": [
+                        {
+                          "type": "entranceArea",
+                          "entranceId": "Nether Structure 1",
+                          "areaId": "Structure entrance: Village"
+                        },
+                        {
+                          "type": "entranceArea",
+                          "entranceId": "Nether Structure 2",
+                          "areaId": "Structure entrance: Village"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rule:Ender Dragon": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_respawn_ender_dragon"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_kill_ender_dragon"
+        }
+      ]
+    },
+    "rule:Wither": {
+      "type": "symbol",
+      "symbolId": "can_kill_wither"
+    },
+    "rule:Blaze Rods": {
+      "type": "symbol",
+      "symbolId": "fortress_loot"
+    },
+    "rule:Who is Cutting Onions?": {
+      "type": "symbol",
+      "symbolId": "can_piglin_trade"
+    },
+    "rule:Oh Shiny": {
+      "type": "symbol",
+      "symbolId": "can_piglin_trade"
+    },
+    "rule:Suit Up": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Progressive Armor",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "rule:Very Very Frightening": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Channeling Book",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_use_anvil"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_enchant"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "overworld_villager"
+        }
+      ]
+    },
+    "rule:Hot Stuff": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "rule:Free the End": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_respawn_ender_dragon"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_kill_ender_dragon"
+        }
+      ]
+    },
+    "rule:A Furious Cocktail": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_brew_potions"
+        },
+        {
+          "type": "item",
+          "itemId": "Fishing Rod",
+          "minimum": 1
+        },
+        {
+          "type": "event",
+          "eventId": "region:The Nether",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:Village",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "location:Bring Home the Beacon",
+          "required": true
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "event",
+          "eventId": "region:Trial Chambers",
+          "required": true
+        }
+      ]
+    },
+    "rule:Bring Home the Beacon": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_kill_wither"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_diamond_pickaxe"
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Resource Crafting",
+          "minimum": 2
+        }
+      ]
+    },
+    "rule:Not Today, Thank You": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Shield",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "rule:Isn't It Iron Pick": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "rule:Local Brewery": {
+      "type": "symbol",
+      "symbolId": "can_brew_potions"
+    },
+    "rule:The Next Generation": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_respawn_ender_dragon"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_kill_ender_dragon"
+        }
+      ]
+    },
+    "rule:Fishy Business": {
+      "type": "item",
+      "itemId": "Fishing Rod",
+      "minimum": 1
+    },
+    "rule:Hot Tourist Destinations": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "option",
+          "optionId": "structure_compasses",
+          "comparison": "equals",
+          "value": {
+            "type": "boolean",
+            "value": false
+          }
+        },
+        {
+          "type": "item",
+          "itemId": "Structure Compass (Unvisited Biomes)",
+          "minimum": 1
+        }
+      ]
+    },
+    "rule:This Boat Has Legs": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Saddle",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Fishing Rod",
+          "minimum": 1
+        }
+      ]
+    },
+    "rule:Sniper Duel": {
+      "type": "item",
+      "itemId": "Archery",
+      "minimum": 1
+    },
+    "rule:Great View From Up Here": {
+      "type": "symbol",
+      "symbolId": "basic_combat"
+    },
+    "rule:How Did We Get Here?": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_brew_potions"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_gold_ingots"
+        },
+        {
+          "type": "event",
+          "eventId": "region:End City",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:The Nether",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:Ocean Monument",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:Ancient City",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:Trial Chambers",
+          "required": true
+        },
+        {
+          "type": "item",
+          "itemId": "Fishing Rod",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Archery",
+          "minimum": 1
+        },
+        {
+          "type": "event",
+          "eventId": "location:Bring Home the Beacon",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "location:Hero of the Village",
+          "required": true
+        }
+      ]
+    },
+    "rule:Bullseye": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Archery",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "rule:Spooky Scary Skeleton": {
+      "type": "symbol",
+      "symbolId": "basic_combat"
+    },
+    "rule:Two by Two": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_excavate"
+        },
+        {
+          "type": "event",
+          "eventId": "region:The Nether",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:Ocean Monument",
+          "required": true
+        },
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        },
+        {
+          "type": "event",
+          "eventId": "region:Village",
+          "required": true
+        },
+        {
+          "type": "item",
+          "itemId": "Brush",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Fishing Rod",
+          "minimum": 1
+        }
+      ]
+    },
+    "rule:Two Birds, One Arrow": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "craft_crossbow"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_enchant"
+        }
+      ]
+    },
+    "rule:Who's the Pillager Now?": {
+      "type": "symbol",
+      "symbolId": "craft_crossbow"
+    },
+    "rule:Getting an Upgrade": {
+      "type": "item",
+      "itemId": "Progressive Tools",
+      "minimum": 1
+    },
+    "rule:Tactical Fishing": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "rule:Zombie Doctor": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_brew_potions"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_gold_ingots"
+        }
+      ]
+    },
+    "rule:Ice Bucket Challenge": {
+      "type": "symbol",
+      "symbolId": "has_diamond_pickaxe"
+    },
+    "rule:Into Fire": {
+      "type": "symbol",
+      "symbolId": "basic_combat"
+    },
+    "rule:War Pigs": {
+      "type": "symbol",
+      "symbolId": "basic_combat"
+    },
+    "rule:Take Aim": {
+      "type": "item",
+      "itemId": "Archery",
+      "minimum": 1
+    },
+    "rule:Total Beelocation": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Silk Touch Book",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_use_anvil"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_enchant"
+        }
+      ]
+    },
+    "rule:Arbalistic": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "craft_crossbow"
+        },
+        {
+          "type": "item",
+          "itemId": "Piercing IV Book",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_use_anvil"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_enchant"
+        }
+      ]
+    },
+    "rule:The End... Again...": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_respawn_ender_dragon"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_kill_ender_dragon"
+        }
+      ]
+    },
+    "rule:Acquire Hardware": {
+      "type": "symbol",
+      "symbolId": "has_iron_ingots"
+    },
+    "rule:Not Quite \"Nine\" Lives": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_piglin_trade"
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Resource Crafting",
+          "minimum": 2
+        }
+      ]
+    },
+    "rule:Cover Me with Diamonds": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Progressive Armor",
+          "minimum": 2
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "rule:Sky's the Limit": {
+      "type": "symbol",
+      "symbolId": "basic_combat"
+    },
+    "rule:Hired Help": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Progressive Resource Crafting",
+          "minimum": 2
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "rule:Sweet Dreams": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Bed",
+          "minimum": 1
+        },
+        {
+          "type": "event",
+          "eventId": "region:Village",
+          "required": true
+        }
+      ]
+    },
+    "rule:You Need a Mint": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_respawn_ender_dragon"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_bottle"
+        }
+      ]
+    },
+    "rule:Monsters Hunted": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_respawn_ender_dragon"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_kill_ender_dragon"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_kill_wither"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "complete_raid"
+        },
+        {
+          "type": "event",
+          "eventId": "region:Bastion Remnant",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:End City",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:Trial Chambers",
+          "required": true
+        },
+        {
+          "type": "item",
+          "itemId": "Lead",
+          "minimum": 1
+        },
+        {
+          "type": "event",
+          "eventId": "region:Ocean Monument",
+          "required": true
+        },
+        {
+          "type": "any",
+          "terms": [
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "symbol",
+                  "symbolId": "can_brew_potions"
+                },
+                {
+                  "type": "item",
+                  "itemId": "Fishing Rod",
+                  "minimum": 1
+                }
+              ]
+            },
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "symbol",
+                  "symbolId": "can_enchant"
+                },
+                {
+                  "type": "item",
+                  "itemId": "Bucket",
+                  "minimum": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rule:Enchanter": {
+      "type": "symbol",
+      "symbolId": "can_enchant"
+    },
+    "rule:Voluntary Exile": {
+      "type": "symbol",
+      "symbolId": "basic_combat"
+    },
+    "rule:Eye Spy": {
+      "type": "symbol",
+      "symbolId": "enter_stronghold"
+    },
+    "rule:Serious Dedication": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "event",
+          "eventId": "location:Hidden in the Depths",
+          "required": true
+        },
+        {
+          "type": "item",
+          "itemId": "8 Netherite Scrap",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_gold_ingots"
+        }
+      ]
+    },
+    "rule:Postmortal": {
+      "type": "symbol",
+      "symbolId": "complete_raid"
+    },
+    "rule:Adventuring Time": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        }
+      ]
+    },
+    "rule:Hero of the Village": {
+      "type": "symbol",
+      "symbolId": "complete_raid"
+    },
+    "rule:Hidden in the Depths": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_brew_potions"
+        },
+        {
+          "type": "item",
+          "itemId": "Bed",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_diamond_pickaxe"
+        }
+      ]
+    },
+    "rule:Beaconator": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_kill_wither"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_diamond_pickaxe"
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Resource Crafting",
+          "minimum": 2
+        }
+      ]
+    },
+    "rule:Withering Heights": {
+      "type": "symbol",
+      "symbolId": "can_kill_wither"
+    },
+    "rule:A Balanced Diet": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_bottle"
+        },
+        {
+          "type": "item",
+          "itemId": "Campfire",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Fishing Rod",
+          "minimum": 1
+        },
+        {
+          "type": "event",
+          "eventId": "location:Overpowered",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:The End",
+          "required": true
+        }
+      ]
+    },
+    "rule:Subspace Bubble": {
+      "type": "symbol",
+      "symbolId": "has_diamond_pickaxe"
+    },
+    "rule:Country Lode, Take Me Home": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "rule:Bee Our Guest": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Campfire",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_bottle"
+        }
+      ]
+    },
+    "rule:Uneasy Alliance": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_diamond_pickaxe"
+        },
+        {
+          "type": "item",
+          "itemId": "Fishing Rod",
+          "minimum": 1
+        }
+      ]
+    },
+    "rule:Diamonds!": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "rule:A Throwaway Joke": {
+      "type": "symbol",
+      "symbolId": "basic_combat"
+    },
+    "rule:Sticky Situation": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Campfire",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_bottle"
+        }
+      ]
+    },
+    "rule:Ol' Betsy": {
+      "type": "symbol",
+      "symbolId": "craft_crossbow"
+    },
+    "rule:Cover Me in Debris": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Progressive Armor",
+          "minimum": 2
+        },
+        {
+          "type": "item",
+          "itemId": "8 Netherite Scrap",
+          "minimum": 2
+        },
+        {
+          "type": "event",
+          "eventId": "location:Hidden in the Depths",
+          "required": true
+        }
+      ]
+    },
+    "rule:Hot Topic": {
+      "type": "item",
+      "itemId": "Progressive Resource Crafting",
+      "minimum": 1
+    },
+    "rule:The Lie": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        }
+      ]
+    },
+    "rule:On a Rail": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        }
+      ]
+    },
+    "rule:When Pigs Fly": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Saddle",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Fishing Rod",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        }
+      ]
+    },
+    "rule:Overkill": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "symbol",
+              "symbolId": "can_brew_potions"
+            },
+            {
+              "type": "any",
+              "terms": [
+                {
+                  "type": "item",
+                  "itemId": "Progressive Weapons",
+                  "minimum": 1
+                },
+                {
+                  "type": "event",
+                  "eventId": "region:The Nether",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "event",
+              "eventId": "location:Over-Overkill",
+              "required": true
+            },
+            {
+              "type": "poolState",
+              "entityKind": "location",
+              "entityIds": [
+                "Over-Overkill"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rule:Librarian": {
+      "type": "item",
+      "itemId": "Enchanting",
+      "minimum": 1
+    },
+    "rule:Overpowered": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        },
+        {
+          "type": "symbol",
+          "symbolId": "basic_combat"
+        }
+      ]
+    },
+    "rule:Wax On": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Campfire",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_copper_ingots"
+        }
+      ]
+    },
+    "rule:Wax Off": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "symbol",
+              "symbolId": "has_copper_ingots"
+            },
+            {
+              "type": "item",
+              "itemId": "Campfire",
+              "minimum": 1
+            }
+          ]
+        },
+        {
+          "type": "event",
+          "eventId": "region:Trial Chambers",
+          "required": true
+        }
+      ]
+    },
+    "rule:The Cutest Predator": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        }
+      ]
+    },
+    "rule:The Healing Power of Friendship": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        }
+      ]
+    },
+    "rule:Is It a Bird?": {
+      "type": "symbol",
+      "symbolId": "has_spyglass"
+    },
+    "rule:Is It a Balloon?": {
+      "type": "symbol",
+      "symbolId": "has_spyglass"
+    },
+    "rule:Is It a Plane?": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_spyglass"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_respawn_ender_dragon"
+        }
+      ]
+    },
+    "rule:Surge Protector": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Channeling Book",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_use_anvil"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_enchant"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "overworld_villager"
+        }
+      ]
+    },
+    "rule:Light as a Rabbit": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        }
+      ]
+    },
+    "rule:Glow and Behold!": {
+      "type": "symbol",
+      "symbolId": "can_adventure"
+    },
+    "rule:Whatever Floats Your Goat!": {
+      "type": "symbol",
+      "symbolId": "can_adventure"
+    },
+    "rule:Caves & Cliffs": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        }
+      ]
+    },
+    "rule:Feels Like Home": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Fishing Rod",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Saddle",
+          "minimum": 1
+        }
+      ]
+    },
+    "rule:Sound of Music": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "any",
+          "terms": [
+            {
+              "type": "symbol",
+              "symbolId": "basic_combat"
+            },
+            {
+              "type": "event",
+              "eventId": "region:The Nether",
+              "required": true
+            },
+            {
+              "type": "event",
+              "eventId": "region:Ancient City",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    "rule:Star Trader": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        },
+        {
+          "type": "any",
+          "terms": [
+            {
+              "type": "event",
+              "eventId": "region:The Nether",
+              "required": true
+            },
+            {
+              "type": "event",
+              "eventId": "region:Nether Fortress",
+              "required": true
+            },
+            {
+              "type": "symbol",
+              "symbolId": "can_piglin_trade"
+            }
+          ]
+        },
+        {
+          "type": "symbol",
+          "symbolId": "overworld_villager"
+        }
+      ]
+    },
+    "rule:Birthday Song": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "event",
+          "eventId": "location:The Lie",
+          "required": true
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "any",
+          "terms": [
+            {
+              "type": "event",
+              "eventId": "region:Pillager Outpost",
+              "required": true
+            },
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "symbol",
+                  "symbolId": "basic_combat"
+                },
+                {
+                  "type": "event",
+                  "eventId": "region:Woodland Mansion",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rule:Bukkit Bukkit": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        }
+      ]
+    },
+    "rule:It Spreads": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        }
+      ]
+    },
+    "rule:Sneak 100": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        }
+      ]
+    },
+    "rule:When the Squad Hops into Town": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "item",
+          "itemId": "Lead",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "rule:With Our Powers Combined!": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "event",
+          "eventId": "region:The Nether",
+          "required": true
+        },
+        {
+          "type": "item",
+          "itemId": "Lead",
+          "minimum": 1
+        },
+        {
+          "type": "item",
+          "itemId": "Bucket",
+          "minimum": 1
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        }
+      ]
+    },
+    "rule:You've Got a Friend in Me": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "event",
+          "eventId": "region:Pillager Outpost",
+          "required": true
+        },
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "symbol",
+              "symbolId": "basic_combat"
+            },
+            {
+              "type": "event",
+              "eventId": "region:Woodland Mansion",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    "rule:Smells Interesting": {
+      "type": "symbol",
+      "symbolId": "can_excavate"
+    },
+    "rule:Little Sniffs": {
+      "type": "symbol",
+      "symbolId": "can_excavate"
+    },
+    "rule:Planting the Past": {
+      "type": "symbol",
+      "symbolId": "can_excavate"
+    },
+    "rule:Crafting a New Look": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "any",
+          "terms": [
+            {
+              "type": "symbol",
+              "symbolId": "fortress_loot"
+            },
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "event",
+                  "eventId": "region:Pillager Outpost",
+                  "required": true
+                },
+                {
+                  "type": "symbol",
+                  "symbolId": "basic_combat"
+                }
+              ]
+            },
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "event",
+                  "eventId": "region:Bastion Remnant",
+                  "required": true
+                },
+                {
+                  "type": "symbol",
+                  "symbolId": "basic_combat"
+                }
+              ]
+            },
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "event",
+                  "eventId": "region:End City",
+                  "required": true
+                },
+                {
+                  "type": "symbol",
+                  "symbolId": "basic_combat"
+                }
+              ]
+            },
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "event",
+                  "eventId": "region:Ocean Monument",
+                  "required": true
+                },
+                {
+                  "type": "symbol",
+                  "symbolId": "basic_combat"
+                },
+                {
+                  "type": "item",
+                  "itemId": "Bucket",
+                  "minimum": 1
+                },
+                {
+                  "type": "symbol",
+                  "symbolId": "can_enchant"
+                }
+              ]
+            },
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "event",
+                  "eventId": "region:Woodland Mansion",
+                  "required": true
+                },
+                {
+                  "type": "symbol",
+                  "symbolId": "basic_combat"
+                }
+              ]
+            },
+            {
+              "type": "event",
+              "eventId": "region:Ancient City",
+              "required": true
+            },
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "event",
+                  "eventId": "region:Trail Ruins",
+                  "required": true
+                },
+                {
+                  "type": "item",
+                  "itemId": "Brush",
+                  "minimum": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rule:Smithing with Style": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_excavate"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "fortress_loot"
+        },
+        {
+          "type": "event",
+          "eventId": "region:Bastion Remnant",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:End City",
+          "required": true
+        },
+        {
+          "type": "any",
+          "terms": [
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "item",
+                  "itemId": "Fishing Rod",
+                  "minimum": 1
+                },
+                {
+                  "type": "symbol",
+                  "symbolId": "can_brew_potions"
+                }
+              ]
+            },
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "item",
+                  "itemId": "Bucket",
+                  "minimum": 1
+                },
+                {
+                  "type": "symbol",
+                  "symbolId": "can_enchant"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "event",
+          "eventId": "region:Woodland Mansion",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:Ancient City",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:Trail Ruins",
+          "required": true
+        },
+        {
+          "type": "event",
+          "eventId": "region:Ocean Monument",
+          "required": true
+        }
+      ]
+    },
+    "rule:Respecting the Remnants": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_excavate"
+        },
+        {
+          "type": "any",
+          "terms": [
+            {
+              "type": "event",
+              "eventId": "region:Ocean Monument",
+              "required": true
+            },
+            {
+              "type": "event",
+              "eventId": "region:Trail Ruins",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    "rule:Careful Restoration": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "event",
+          "eventId": "region:Trial Chambers",
+          "required": true
+        },
+        {
+          "type": "symbol",
+          "symbolId": "basic_combat"
+        }
+      ]
+    },
+    "rule:The Power of Books": {
+      "type": "item",
+      "itemId": "Progressive Tools",
+      "minimum": 2
+    },
+    "rule:Isn't It Scute?": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_copper_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Brush",
+          "minimum": 1
+        }
+      ]
+    },
+    "rule:Shear Brilliance": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_copper_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Brush",
+          "minimum": 1
+        }
+      ]
+    },
+    "rule:Good as New": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "has_copper_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Brush",
+          "minimum": 1
+        }
+      ]
+    },
+    "rule:The Whole Pack": {
+      "type": "symbol",
+      "symbolId": "can_adventure"
+    },
+    "rule:Under Lock and Key": {
+      "type": "symbol",
+      "symbolId": "basic_combat"
+    },
+    "rule:Blowback": {
+      "type": "symbol",
+      "symbolId": "basic_combat"
+    },
+    "rule:Who Needs Rockets?": {
+      "type": "symbol",
+      "symbolId": "basic_combat"
+    },
+    "rule:Crafters Crafting Crafters": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "has_iron_ingots"
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 2
+        }
+      ]
+    },
+    "rule:Lighten Up": {
+      "type": "any",
+      "terms": [
+        {
+          "type": "all",
+          "terms": [
+            {
+              "type": "symbol",
+              "symbolId": "fortress_loot"
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Tools",
+              "minimum": 2
+            },
+            {
+              "type": "item",
+              "itemId": "Progressive Resource Crafting",
+              "minimum": 2
+            }
+          ]
+        },
+        {
+          "type": "event",
+          "eventId": "region:Trial Chambers",
+          "required": true
+        }
+      ]
+    },
+    "rule:Over-Overkill": {
+      "type": "symbol",
+      "symbolId": "ominous_vaults"
+    },
+    "rule:Revaulting": {
+      "type": "symbol",
+      "symbolId": "ominous_vaults"
+    },
+    "rule:Stay Hydrated!": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "event",
+          "eventId": "region:The Nether",
+          "required": true
+        },
+        {
+          "type": "symbol",
+          "symbolId": "can_piglin_trade"
+        }
+      ]
+    },
+    "rule:Heart Transplanter": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "any",
+          "terms": [
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "symbol",
+                  "symbolId": "basic_combat"
+                },
+                {
+                  "type": "item",
+                  "itemId": "Progressive Resource Crafting",
+                  "minimum": 2
+                }
+              ]
+            },
+            {
+              "type": "all",
+              "terms": [
+                {
+                  "type": "item",
+                  "itemId": "Silk Touch Book",
+                  "minimum": 1
+                },
+                {
+                  "type": "symbol",
+                  "symbolId": "can_use_anvil"
+                },
+                {
+                  "type": "symbol",
+                  "symbolId": "can_enchant"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rule:Mob Kabob": {
+      "type": "item",
+      "itemId": "Progressive Resource Crafting",
+      "minimum": 1
+    },
+    "rule:Uh Oh": {
+      "type": "all",
+      "terms": [
+        {
+          "type": "symbol",
+          "symbolId": "can_adventure"
+        },
+        {
+          "type": "symbol",
+          "symbolId": "basic_combat"
+        },
+        {
+          "type": "item",
+          "itemId": "Progressive Tools",
+          "minimum": 1
+        }
+      ]
+    }
+  },
+  "objectives": [
+    {
+      "id": "win",
+      "name": "Complete the advancement goal and reach the required bosses",
+      "requirement": {
+        "type": "all",
+        "terms": [
+          {
+            "type": "configuredCheckedLocations",
+            "locationIds": [
+              "Who is Cutting Onions?",
+              "Oh Shiny",
+              "Suit Up",
+              "Very Very Frightening",
+              "Hot Stuff",
+              "Free the End",
+              "A Furious Cocktail",
+              "Best Friends Forever",
+              "Bring Home the Beacon",
+              "Not Today, Thank You",
+              "Isn't It Iron Pick",
+              "Local Brewery",
+              "The Next Generation",
+              "Fishy Business",
+              "Hot Tourist Destinations",
+              "This Boat Has Legs",
+              "Sniper Duel",
+              "Nether",
+              "Great View From Up Here",
+              "How Did We Get Here?",
+              "Bullseye",
+              "Spooky Scary Skeleton",
+              "Two by Two",
+              "Stone Age",
+              "Two Birds, One Arrow",
+              "We Need to Go Deeper",
+              "Who's the Pillager Now?",
+              "Getting an Upgrade",
+              "Tactical Fishing",
+              "Zombie Doctor",
+              "The City at the End of the Game",
+              "Ice Bucket Challenge",
+              "Remote Getaway",
+              "Into Fire",
+              "War Pigs",
+              "Take Aim",
+              "Total Beelocation",
+              "Arbalistic",
+              "The End... Again...",
+              "Acquire Hardware",
+              "Not Quite \"Nine\" Lives",
+              "Cover Me with Diamonds",
+              "Sky's the Limit",
+              "Hired Help",
+              "Return to Sender",
+              "Sweet Dreams",
+              "You Need a Mint",
+              "Adventure",
+              "Monsters Hunted",
+              "Enchanter",
+              "Voluntary Exile",
+              "Eye Spy",
+              "The End",
+              "Serious Dedication",
+              "Postmortal",
+              "Monster Hunter",
+              "Adventuring Time",
+              "A Seedy Place",
+              "Those Were the Days",
+              "Hero of the Village",
+              "Hidden in the Depths",
+              "Beaconator",
+              "Withering Heights",
+              "A Balanced Diet",
+              "Subspace Bubble",
+              "Husbandry",
+              "Country Lode, Take Me Home",
+              "Bee Our Guest",
+              "What a Deal!",
+              "Uneasy Alliance",
+              "Diamonds!",
+              "A Terrible Fortress",
+              "A Throwaway Joke",
+              "Minecraft",
+              "Sticky Situation",
+              "Ol' Betsy",
+              "Cover Me in Debris",
+              "The End?",
+              "The Parrots and the Bats",
+              "A Complete Catalogue",
+              "Getting Wood",
+              "Time to Mine!",
+              "Hot Topic",
+              "Bake Bread",
+              "The Lie",
+              "On a Rail",
+              "Time to Strike!",
+              "Cow Tipper",
+              "When Pigs Fly",
+              "Overkill",
+              "Librarian",
+              "Overpowered",
+              "Wax On",
+              "Wax Off",
+              "The Cutest Predator",
+              "The Healing Power of Friendship",
+              "Is It a Bird?",
+              "Is It a Balloon?",
+              "Is It a Plane?",
+              "Surge Protector",
+              "Light as a Rabbit",
+              "Glow and Behold!",
+              "Whatever Floats Your Goat!",
+              "Caves & Cliffs",
+              "Feels Like Home",
+              "Sound of Music",
+              "Star Trader",
+              "Birthday Song",
+              "Bukkit Bukkit",
+              "It Spreads",
+              "Sneak 100",
+              "When the Squad Hops into Town",
+              "With Our Powers Combined!",
+              "You've Got a Friend in Me",
+              "Smells Interesting",
+              "Little Sniffs",
+              "Planting the Past",
+              "Crafting a New Look",
+              "Smithing with Style",
+              "Respecting the Remnants",
+              "Careful Restoration",
+              "The Power of Books",
+              "Isn't It Scute?",
+              "Shear Brilliance",
+              "Good as New",
+              "The Whole Pack",
+              "Minecraft: Trial(s) Edition",
+              "Under Lock and Key",
+              "Blowback",
+              "Who Needs Rockets?",
+              "Crafters Crafting Crafters",
+              "Lighten Up",
+              "Over-Overkill",
+              "Revaulting",
+              "Stay Hydrated!",
+              "Heart Transplanter",
+              "Mob Kabob",
+              "Uh Oh"
+            ],
+            "minimum": {
+              "type": "option",
+              "optionId": "advancement_goal"
+            }
+          },
+          {
+            "type": "configuredItem",
+            "itemId": "Dragon Egg Shard",
+            "minimum": {
+              "type": "option",
+              "optionId": "egg_shards_required"
+            }
+          },
+          {
+            "type": "any",
+            "terms": [
+              {
+                "type": "option",
+                "optionId": "required_bosses",
+                "comparison": "equals",
+                "value": {
+                  "type": "choice",
+                  "value": "none"
+                }
+              },
+              {
+                "type": "option",
+                "optionId": "required_bosses",
+                "comparison": "equals",
+                "value": {
+                  "type": "choice",
+                  "value": "wither"
+                }
+              },
+              {
+                "type": "event",
+                "eventId": "Ender Dragon",
+                "required": true
+              }
+            ]
+          },
+          {
+            "type": "any",
+            "terms": [
+              {
+                "type": "option",
+                "optionId": "required_bosses",
+                "comparison": "equals",
+                "value": {
+                  "type": "choice",
+                  "value": "none"
+                }
+              },
+              {
+                "type": "option",
+                "optionId": "required_bosses",
+                "comparison": "equals",
+                "value": {
+                  "type": "choice",
+                  "value": "ender_dragon"
+                }
+              },
+              {
+                "type": "event",
+                "eventId": "Wither",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "requiredForCompletion": true
+    }
+  ],
+  "defaultTrackerState": {
+    "entrancePoolModes": {
+      "Overworld Structure 1": "randomized",
+      "Overworld Structure 2": "randomized",
+      "Nether Structure 1": "randomized",
+      "Nether Structure 2": "randomized",
+      "The End Structure": "randomized"
+    },
+    "locationPoolModes": {
+      "Very Very Frightening": "forcedJunk",
+      "Free the End": "forcedJunk",
+      "A Furious Cocktail": "forcedJunk",
+      "The Next Generation": "forcedJunk",
+      "How Did We Get Here?": "forcedJunk",
+      "Two by Two": "forcedJunk",
+      "Two Birds, One Arrow": "forcedJunk",
+      "Arbalistic": "forcedJunk",
+      "The End... Again...": "forcedJunk",
+      "You Need a Mint": "forcedJunk",
+      "Monsters Hunted": "forcedJunk",
+      "Adventuring Time": "forcedJunk",
+      "Beaconator": "forcedJunk",
+      "A Balanced Diet": "forcedJunk",
+      "Uneasy Alliance": "forcedJunk",
+      "Cover Me in Debris": "forcedJunk",
+      "A Complete Catalogue": "forcedJunk",
+      "Is It a Plane?": "forcedJunk",
+      "Surge Protector": "forcedJunk",
+      "Sound of Music": "forcedJunk",
+      "Star Trader": "forcedJunk",
+      "When the Squad Hops into Town": "forcedJunk",
+      "With Our Powers Combined!": "forcedJunk",
+      "Little Sniffs": "forcedJunk",
+      "Planting the Past": "forcedJunk",
+      "Smithing with Style": "forcedJunk",
+      "The Whole Pack": "forcedJunk",
+      "Blowback": "forcedJunk",
+      "Over-Overkill": "forcedJunk",
+      "Heart Transplanter": "forcedJunk"
+    }
+  }
+}

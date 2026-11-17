@@ -1,38 +1,38 @@
-﻿using MMR_Tracker_V3.NetCode;
-using static MMR_Tracker_V3.NetCode.NetData;
+using System.Net;
+using MMR_Tracker_Core.NetCode;
 
-namespace WebServer
+namespace WebServer;
+
+internal static class ClientAuthentication
 {
-    internal class ClientAuthentication
+    public static string? Validate(
+        TrackerNetworkHandshake handshake,
+        ServerConfiguration configuration,
+        IPAddress? address,
+        IEnumerable<string> connectedPlayerIds)
     {
+        if (handshake.Mode is TrackerNetworkMode.None)
+            return "A network mode is required.";
+        if (string.IsNullOrWhiteSpace(handshake.PlayerId))
+            return "A player ID is required.";
+        var playerId = handshake.PlayerId.Trim();
+        if (connectedPlayerIds.Contains(playerId, StringComparer.Ordinal))
+            return $"Player {playerId} is already connected.";
 
-        public static bool AuthenticateUser(NetData.ServerClient Client, ConfigFile serverConfig)
-        {
-            if (Client.PlayerID < 0) { Console.WriteLine($"{Client.PlayerID} was Invalid"); return false; }
-            if (ServerThread.Clients.Any(x => x.Value.PlayerID == Client.PlayerID)) { Console.WriteLine($"A player is already connected with ID {Client.PlayerID}"); return false; }
-            if (!ConnectionAllowed(Client, serverConfig)) { return false; }
-            if (!UserLogin(Client, serverConfig)) { return false; }
-            return true;
-        }
-        private static bool UserLogin(NetData.ServerClient Client, ConfigFile serverConfig)
-        {
-            if (!serverConfig.RequireLogin) { return true; }
-            if (!serverConfig.UserLogins.TryGetValue(Client.PlayerID, out string? Password)) { Console.WriteLine($"Player {Client.PlayerID} was not entered in user list"); return false; }
-            if (Password != Client.Handshake.Password) { Console.WriteLine($"Incorrect Password for Player {Client.PlayerID}"); return false; }
-            return true;
-        }
-        private static bool ConnectionAllowed(NetData.ServerClient Client, ConfigFile serverConfig)
-        {
-            bool HasWhitelist = serverConfig.IPWhitelist is not null && serverConfig.IPWhitelist.Count != 0;
-            bool HasBacklist = serverConfig.IPBlacklist is not null && serverConfig.IPBlacklist.Count != 0;
-            var localAddress = Client.EndPoint?.Address;
+        var hasWhitelist = configuration.IPWhitelist.Count > 0;
+        var hasBlacklist = configuration.IPBlacklist.Count > 0;
+        var addressText = address?.ToString();
+        if (hasWhitelist && (addressText is null || !configuration.IPWhitelist.Contains(addressText, StringComparer.OrdinalIgnoreCase)))
+            return "The client IP address is not whitelisted.";
+        if (hasBlacklist && addressText is not null && configuration.IPBlacklist.Contains(addressText, StringComparer.OrdinalIgnoreCase))
+            return "The client IP address is blacklisted.";
 
-            #pragma warning disable CS8602
-            if (!HasBacklist && !HasWhitelist) { return true; };
-            if (localAddress is null) { Console.WriteLine($"Client Connected with invalid IP (P{Client.PlayerID})"); return false; }
-            if (HasWhitelist && !serverConfig.IPWhitelist.Contains(localAddress)) { Console.WriteLine($"{localAddress} was not whitelisted (P{Client.PlayerID})."); return false; }
-            if (HasBacklist && serverConfig.IPBlacklist.Contains(localAddress)) { Console.WriteLine($"{localAddress} was blacklisted (P{Client.PlayerID})."); return false; }
-            return true;
+        if (configuration.RequireLogin &&
+            (!configuration.UserLogins.TryGetValue(playerId, out var password) ||
+             !StringComparer.Ordinal.Equals(password, handshake.Password)))
+        {
+            return "Authentication failed.";
         }
+        return null;
     }
 }

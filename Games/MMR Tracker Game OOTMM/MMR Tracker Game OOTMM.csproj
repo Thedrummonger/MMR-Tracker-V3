@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MMR_Tracker_Game_OOTMM</RootNamespace>
+    <AssemblyName>MMR Tracker Game OOTMM</AssemblyName>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" Version="15.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\MMR Tracker Core\MMR Tracker Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Presentation\AreaOrder.txt" />
+    <EmbeddedResource Include="Presentation\LocationAreas.json" />
+    <EmbeddedResource Include="Data\Presets.json" />
+  </ItemGroup>
+
+</Project>

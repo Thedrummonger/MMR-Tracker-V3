@@ -1,98 +1,114 @@
-﻿using MMR_Tracker_V3.NetCode;
-using Newtonsoft.Json;
 using System.Net;
 using System.Net.Sockets;
-using TDMUtils;
+using MMR_Tracker_Core.NetCode;
 
-namespace WebServer
+namespace WebServer;
+
+internal static class Program
 {
-    internal class Program
+    public static async Task Main(string[] args)
     {
-        public static void Main(string[] args)
+        var configuration = ServerConfiguration.Load();
+        if (TryGetMode(args, out var mode))
         {
-            //The the config file values
-            NetData.ConfigFile.VerifyConfig();
-            NetData.ConfigFile cfg = JsonConvert.DeserializeObject<NetData.ConfigFile>(File.ReadAllText(NetData.ConfigFile.ConfigFilePath), TDMUtils.NewtonsoftExtensions.DefaultSerializerSettings)??new NetData.ConfigFile().SetDefaultExamples();
+            configuration.ServerGameMode = mode;
+        }
+        else if (configuration.ServerGameMode == TrackerNetworkMode.None)
+        {
+            configuration.ServerGameMode = ReadMode();
+            ServerConfiguration.Save(configuration);
+        }
 
-            if (cfg.ServerGameMode == NetData.OnlineMode.None)
-            {
-                Console.WriteLine("Select Game Mode");
-                Console.WriteLine("1. Co-Op");
-                Console.WriteLine("2. MultiWorld");
-                selectGM:
-                var gmSelect = Console.ReadKey();
-                switch (gmSelect.Key)
-                {
-                    case ConsoleKey.NumPad1:
-                    case ConsoleKey.D1:
-                        cfg.ServerGameMode = NetData.OnlineMode.Coop; break;
-                    case ConsoleKey.NumPad2:
-                    case ConsoleKey.D2:
-                        cfg.ServerGameMode = NetData.OnlineMode.Multiworld; break;
-                    default:
-                        goto selectGM;
-                }
-                Console.Clear();
-            }
-            else if (cfg.ServerGameMode == NetData.OnlineMode.Archipelago)
-            {
-                Console.WriteLine($"This web server is only meant standalone tracker based multiplayer and can not run Archipelago games. " +
-                    $"\nThe tracker can connect directly to the Archipelago server and sync with data from there." +
-                    $"\nTo connect to an Archipelago server, Select the Archipelago Gamemmode and enter the servers address in the client");
-                Console.ReadKey();
-                return;
-            }
+        if (TryGetAddress(args, out var address)) configuration.BindAddress = address.ToString();
+        if (TryGetPort(args, out var port)) configuration.Port = port;
 
-            Console.WriteLine($"Game mode set to {cfg.ServerGameMode}");
+        if (!IPAddress.TryParse(configuration.BindAddress, out var bindAddress))
+        {
+            Console.WriteLine($"'{configuration.BindAddress}' is not a valid bind address.");
+            return;
+        }
+        if (configuration.Port is < 1 or > 65535)
+        {
+            Console.WriteLine($"'{configuration.Port}' is not a valid TCP port.");
+            return;
+        }
 
-            //If the program was started with arguments, scan then for an IP and/or Port and override the config if found
-            NetData.ParseNetServerArgs(args, out IPAddress? ArgsIP, out int ArgsPort);
-            if (ArgsIP is not null) { cfg.IPAddress = ArgsIP; }
-            if (ArgsPort > -1) { cfg.Port = ArgsPort; }
+        using var cancellation = new CancellationTokenSource();
+        Console.CancelKeyPress += (_, e) =>
+        {
+            e.Cancel = true;
+            cancellation.Cancel();
+        };
 
-            //Sanitize the IPAddress and Port
-            if (cfg.IPAddress is null || cfg.IPAddress.ToString() == "0.0.0.0") { cfg.IPAddress = IPAddress.Any; }
-            if (cfg.Port < 0) { cfg.Port = NetData.DefaultProgramPort; }
-
-            //Create and start the server
-            ServerThread.StartServer(cfg);
+        await using var server = new WebServerHost(configuration, bindAddress);
+        Console.WriteLine($"Starting {configuration.ServerGameMode} server on {bindAddress}:{configuration.Port}.");
+        Console.WriteLine("Press Ctrl+C to stop the server.");
+        try
+        {
+            await server.RunAsync(cancellation.Token);
+        }
+        catch (SocketException exception)
+        {
+            Console.Error.WriteLine($"The WebServer could not bind to {bindAddress}:{configuration.Port}: {exception.Message}");
+            Environment.ExitCode = 1;
         }
     }
-    internal class ServerThread
+
+    private static TrackerNetworkMode ReadMode()
     {
-        public static Dictionary<Guid, NetData.ServerClient> Clients = [];
-        public static Dictionary<Guid, NetData.ChatMessage> PlayerChat = [];
-        public static void StartServer(NetData.ConfigFile cfg)
+        while (true)
         {
-            var serverListener = new TcpListener(cfg.IPAddress, cfg.Port);
-            serverListener.Start();
-
-            string IpString = cfg.IPAddress.ToString() == "0.0.0.0" ? "*:" : $"IP {cfg.IPAddress}:";
-            Console.WriteLine($"Server active on {IpString}{cfg.Port}");
-
-            //Start a new thread to listen for new clients
-            ClientListener.WaitForNewClient(serverListener, cfg);
-
-            //Main loop for server commands
-            while (true)
-            {
-                string command = Console.ReadLine()?.ToLower()??String.Empty;
-                if (command == "clients")
-                {
-                    Console.WriteLine($"Connected {cfg.ServerGameMode} Clients:\n" + string.Join("\n", Clients.Select(x => $"{x.Key}|{x.Value.EndPoint?.Address}")));
-                }
-                else if (command == "debug")
-                {
-                    Console.WriteLine(Clients.ToFormattedJson());
-                }
-                else if (!String.IsNullOrWhiteSpace(command))
-                {
-                    var ServerChatGuid = Guid.NewGuid();
-                    PlayerChat.Add(ServerChatGuid, new NetData.ChatMessage(-1, ServerChatGuid, command));
-                    Utility.SendChatToClients(PlayerChat.Last().Value, Utility.GetPlayersExcept());
-                }
-            }
+            Console.WriteLine("Select game mode: 1. Coop  2. Multiworld");
+            var key = Console.ReadKey(intercept: true).Key;
+            if (key == ConsoleKey.D1 || key == ConsoleKey.NumPad1) return TrackerNetworkMode.Coop;
+            if (key == ConsoleKey.D2 || key == ConsoleKey.NumPad2) return TrackerNetworkMode.Multiworld;
         }
+    }
 
+    private static bool TryGetAddress(string[] args, out IPAddress address)
+    {
+        address = IPAddress.None;
+        for (var index = 0; index < args.Length; index++)
+        {
+            if (!args[index].Equals("--bind", StringComparison.OrdinalIgnoreCase) || index + 1 >= args.Length)
+                continue;
+            if (IPAddress.TryParse(args[index + 1], out var parsedAddress) && parsedAddress is not null)
+            {
+                address = parsedAddress;
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    private static bool TryGetPort(string[] args, out int port)
+    {
+        port = 0;
+        for (var index = 0; index < args.Length; index++)
+        {
+            if (!args[index].Equals("--port", StringComparison.OrdinalIgnoreCase) || index + 1 >= args.Length)
+                continue;
+            return int.TryParse(args[index + 1], out port);
+        }
+        return false;
+    }
+
+    private static bool TryGetMode(string[] args, out TrackerNetworkMode mode)
+    {
+        mode = TrackerNetworkMode.None;
+        for (var index = 0; index < args.Length; index++)
+        {
+            if (!args[index].Equals("--mode", StringComparison.OrdinalIgnoreCase) || index + 1 >= args.Length)
+                continue;
+            if (!Enum.TryParse(args[++index], ignoreCase: true, out mode) ||
+                mode is not (TrackerNetworkMode.Coop or TrackerNetworkMode.Multiworld))
+            {
+                mode = TrackerNetworkMode.None;
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 }

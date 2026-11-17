@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MMR_Tracker_Frontend.NetClient" Title="NetClient" Width="600" Height="430"
+        MinWidth="480" MinHeight="330">
+  <Grid ColumnDefinitions="235,*" Margin="5">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,5,0">
+      <StackPanel Spacing="4">
+        <Button x:Name="btnConnect" Content="Connect" Click="btnConnect_Click" HorizontalAlignment="Stretch" />
+        <Grid ColumnDefinitions="85,*"><TextBlock Text="Connection" VerticalAlignment="Center" /><ComboBox x:Name="cmbGameType" Grid.Column="1" HorizontalAlignment="Stretch" /></Grid>
+        <Grid ColumnDefinitions="85,*"><TextBlock x:Name="label2" Text="Server Address:" VerticalAlignment="Center" /><TextBox x:Name="txtServerAddress" Grid.Column="1" /></Grid>
+        <Grid ColumnDefinitions="85,*"><TextBlock x:Name="label3" Text="Port:" VerticalAlignment="Center" /><NumericUpDown x:Name="nudPort" Grid.Column="1" Minimum="1" Maximum="65535" Value="1" FormatString="0" /></Grid>
+        <Grid ColumnDefinitions="85,*"><TextBlock x:Name="label5" Text="Player ID" VerticalAlignment="Center" /><NumericUpDown x:Name="nudPlayer" Grid.Column="1" Minimum="1" Maximum="2147483647" Value="1" FormatString="0" /></Grid>
+        <Grid ColumnDefinitions="85,*"><TextBlock x:Name="label6" Text="Password" VerticalAlignment="Center" /><TextBox x:Name="txtPassword" Grid.Column="1" PasswordChar="*" /></Grid>
+        <CheckBox x:Name="chkShowPass" Content="Show Password" />
+        <Grid ColumnDefinitions="85,*"><TextBlock x:Name="label10" Text="Game Name" VerticalAlignment="Center" /><TextBox x:Name="txtGameName" Grid.Column="1" /></Grid>
+        <Grid ColumnDefinitions="85,*"><TextBlock x:Name="label11" Text="Slot Name" VerticalAlignment="Center" /><TextBox x:Name="txtSlotID" Grid.Column="1" /></Grid>
+        <CheckBox x:Name="chkRecieveData" Content="Process data from server" />
+        <CheckBox x:Name="chkSendData" Content="Send data to server" />
+        <CheckBox x:Name="chkProcessData" Content="Process data Automatically" />
+        <CheckBox x:Name="chkAllowCheck" Content="Allow Checking Locations" />
+        <Button x:Name="btnProcessData" Content="Process Data" Click="btnProcessData_Click" HorizontalAlignment="Stretch" />
+      </StackPanel>
+    </ScrollViewer>
+    <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto">
+      <TextBlock Text="Server Chat" />
+      <ListBox x:Name="lbConsole" Grid.Row="1" Margin="0,4" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+      <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+        <TextBox x:Name="txtChatMessage" />
+        <Button x:Name="btnSendChat" Grid.Column="1" Content="Send" Click="btnSendChat_Click" Margin="4,0,0,0" />
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>

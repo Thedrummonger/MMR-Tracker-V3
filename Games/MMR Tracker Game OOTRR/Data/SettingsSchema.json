@@ -1,0 +1,3885 @@
+{
+  "schema_version": 1,
+  "string_prefix": "OOTRR1-",
+  "groups": [
+    {
+      "id": "world",
+      "label": "World",
+      "tip": "How open the world is and who you start as."
+    },
+    {
+      "id": "shuffle",
+      "label": "Shuffles",
+      "tip": "Which kinds of checks hold random items."
+    },
+    {
+      "id": "keys",
+      "label": "Keys",
+      "tip": "Where dungeon keys and maps can appear."
+    },
+    {
+      "id": "goal",
+      "label": "Goals",
+      "tip": "What you need to do to finish the game."
+    },
+    {
+      "id": "starting",
+      "label": "Starting items",
+      "tip": "What you begin the game with."
+    }
+  ],
+  "settings": [
+    {
+      "id": "logic_rules",
+      "num": 1,
+      "label": "Logic",
+      "group": "world",
+      "kind": "choice",
+      "tag": "core",
+      "tip": "How strictly the generator guarantees that the seed can be finished.",
+      "default": "glitchless",
+      "choices": [
+        {
+          "id": "glitchless",
+          "label": "Glitchless",
+          "tip": "Every item is reachable without glitches."
+        },
+        {
+          "id": "no_logic",
+          "label": "No logic",
+          "tip": "Items are placed freely and the seed may be impossible."
+        }
+      ],
+      "deps": [],
+      "unsupported": true,
+      "wire_default": "glitchless"
+    },
+    {
+      "id": "starting_age",
+      "num": 2,
+      "label": "Starting age",
+      "group": "world",
+      "kind": "choice",
+      "tag": "core",
+      "tip": "Which Link you control at the start.",
+      "default": "child",
+      "choices": [
+        {
+          "id": "child",
+          "label": "Child",
+          "tip": "Start as Child Link."
+        },
+        {
+          "id": "adult",
+          "label": "Adult",
+          "tip": "Start as Adult Link with the Master Sword."
+        },
+        {
+          "id": "random",
+          "label": "Random",
+          "tip": "The seed picks one at random."
+        }
+      ],
+      "deps": [],
+      "unsupported": true,
+      "wire_default": "child"
+    },
+    {
+      "id": "open_forest",
+      "num": 3,
+      "label": "Kokiri Forest",
+      "group": "world",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Whether the way out of the forest and into the Deku Tree is blocked. An open Kakariko gate needs the forest exit open, since its story state takes Mido away while the exit wall would stay.",
+      "default": "closed",
+      "choices": [
+        {
+          "id": "open",
+          "label": "Open",
+          "tip": "Nothing blocks the forest or the Deku Tree."
+        },
+        {
+          "id": "closed_deku",
+          "label": "Closed Deku",
+          "tip": "The forest exit is open but the Deku Tree is closed."
+        },
+        {
+          "id": "closed",
+          "label": "Closed",
+          "tip": "The forest and the Deku Tree stay closed until the story opens them."
+        }
+      ],
+      "deps": [],
+      "wire_default": "closed"
+    },
+    {
+      "id": "open_kakariko",
+      "num": 4,
+      "label": "Kakariko Gate",
+      "group": "world",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Whether the gate to Kakariko Village needs Zelda's Letter. Open also skips the castle visit: a new game starts after Zelda and Impa, with their two items already given. Needs the forest exit open; with a closed forest the gate falls back to Zelda's Letter.",
+      "default": "zelda",
+      "choices": [
+        {
+          "id": "open",
+          "label": "Open",
+          "tip": "The gate is open from the start and the castle visit is skipped. Zelda's Letter and the Song from Impa, or whatever is placed there, are given when a new game starts."
+        },
+        {
+          "id": "zelda",
+          "label": "Zelda's Letter",
+          "tip": "The gate opens when you show the letter."
+        },
+        {
+          "id": "closed",
+          "label": "Closed",
+          "tip": "The gate stays closed until the story opens it."
+        }
+      ],
+      "deps": [
+        {
+          "on": "open_forest",
+          "not": "closed"
+        }
+      ],
+      "disabled": "zelda",
+      "wire_default": "zelda"
+    },
+    {
+      "id": "open_door_of_time",
+      "num": 5,
+      "label": "Open Door of Time",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Start with the Door of Time already open, so the Ocarina and the Song of Time are not needed to reach the Master Sword. The Door of Time quest is left alone, so Zelda's escape and the Song of Time stay checks. The adult pedestal works before the Forest Sage in every seed, with or without this setting.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "zora_fountain",
+      "num": 6,
+      "label": "Zora's Fountain",
+      "group": "world",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Whether King Zora blocks the way to Zora's Fountain.",
+      "default": "closed",
+      "choices": [
+        {
+          "id": "closed",
+          "label": "Closed",
+          "tip": "King Zora must be moved with Ruto's Letter."
+        },
+        {
+          "id": "adult",
+          "label": "Open as adult",
+          "tip": "King Zora is gone once you are an adult."
+        },
+        {
+          "id": "open",
+          "label": "Open",
+          "tip": "King Zora never blocks the way. Ruto's Letter stays in the item pool."
+        }
+      ],
+      "deps": [],
+      "wire_default": "closed"
+    },
+    {
+      "id": "gerudo_fortress",
+      "num": 7,
+      "label": "Gerudo Fortress",
+      "group": "world",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "How many carpenters must be rescued to open the Fortress.",
+      "default": "normal",
+      "choices": [
+        {
+          "id": "normal",
+          "label": "Rescue all four",
+          "tip": "Free all four carpenters."
+        },
+        {
+          "id": "fast",
+          "label": "Rescue one",
+          "tip": "Free only one carpenter."
+        },
+        {
+          "id": "open",
+          "label": "Open",
+          "tip": "The gate is open and no carpenters need rescuing."
+        }
+      ],
+      "deps": [],
+      "unsupported": true,
+      "wire_default": "normal"
+    },
+    {
+      "id": "shuffle_chests",
+      "num": 8,
+      "label": "Chests",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "core",
+      "tip": "Which treasure chests hold random items, including the chests only the remake has.",
+      "default": "all",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Off",
+          "tip": "These checks keep their original items."
+        },
+        {
+          "id": "overworld",
+          "label": "Overworld only",
+          "tip": "Only checks outside dungeons are shuffled."
+        },
+        {
+          "id": "dungeons",
+          "label": "Dungeons only",
+          "tip": "Only checks inside dungeons are shuffled."
+        },
+        {
+          "id": "all",
+          "label": "Everywhere",
+          "tip": "Every check of this kind is shuffled."
+        }
+      ],
+      "deps": [],
+      "wire_default": "all"
+    },
+    {
+      "id": "shuffle_pots",
+      "num": 9,
+      "label": "Pots",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Which pots, including flying pots and the pots only the remake has, hold random items. Key items whose pickup pack is built can sit in a pot. A shuffled pot gives its item once and stays broken in the save. An item you do not pick up is lost and can make the seed unbeatable, so save before breaking pots that may hold key items. Flying pots work the same way. Experimental, untested in the game.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Off",
+          "tip": "These checks keep their original items."
+        },
+        {
+          "id": "overworld",
+          "label": "Overworld only",
+          "tip": "Only checks outside dungeons are shuffled."
+        },
+        {
+          "id": "dungeons",
+          "label": "Dungeons only",
+          "tip": "Only checks inside dungeons are shuffled."
+        },
+        {
+          "id": "all",
+          "label": "Everywhere",
+          "tip": "Every check of this kind is shuffled."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "shuffle_crates",
+      "num": 10,
+      "label": "Crates",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Which crates, including the crates only the remake has, hold random items. Key items whose pickup pack is built can sit in a crate. A shuffled crate gives its item once and stays broken in the save. An item you do not pick up is lost and can make the seed unbeatable, so save before breaking crates that may hold key items. Experimental, untested in the game.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Off",
+          "tip": "These checks keep their original items."
+        },
+        {
+          "id": "overworld",
+          "label": "Overworld only",
+          "tip": "Only checks outside dungeons are shuffled."
+        },
+        {
+          "id": "dungeons",
+          "label": "Dungeons only",
+          "tip": "Only checks inside dungeons are shuffled."
+        },
+        {
+          "id": "all",
+          "label": "Everywhere",
+          "tip": "Every check of this kind is shuffled."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "shuffle_scrubs",
+      "num": 11,
+      "label": "Business Scrubs",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Whether Business Scrub sales hold random items, and what they cost.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Vanilla",
+          "tip": "Only the three scrubs that give one-time items are shuffled."
+        },
+        {
+          "id": "low",
+          "label": "Affordable",
+          "tip": "Every scrub sells its item for 10 rupees."
+        },
+        {
+          "id": "regular",
+          "label": "Expensive",
+          "tip": "Scrubs keep their original prices."
+        },
+        {
+          "id": "random",
+          "label": "Random prices",
+          "tip": "Each scrub gets a random price."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "shuffle_freestanding_items",
+      "num": 12,
+      "label": "Freestanding items",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Which items lying on the ground hold random items. Rupees, hearts, heart pieces, the two shields, the other world pickups the game ships except the Gold Skulltula Token and Fire Arrows, and every key item whose pickup pack is built can be placed there. A spot that exists once per age only takes items that do no harm when found twice, such as rupees, hearts, ammo and gear that a second copy does not change.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Off",
+          "tip": "Only Pieces of Heart are shuffled."
+        },
+        {
+          "id": "pieces",
+          "label": "Only Pieces of Heart",
+          "tip": "Heart pieces on the ground and the three heart piece chests are shuffled. Rupees and recovery hearts on the ground stay as they are."
+        },
+        {
+          "id": "all",
+          "label": "All Items",
+          "tip": "Heart pieces, rupees and recovery hearts on the ground are all shuffled, also the 98 rupees and hearts that only the remake has, whose logic region comes from the nearest known checks."
+        },
+        {
+          "id": "dungeons",
+          "label": "Dungeons",
+          "tip": "Pieces of Heart, and every freestanding item inside dungeons, are shuffled."
+        },
+        {
+          "id": "overworld",
+          "label": "Overworld",
+          "tip": "Pieces of Heart, and every freestanding item outside dungeons, are shuffled."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "disabled_locations",
+      "num": 13,
+      "label": "Excluded locations",
+      "group": "shuffle",
+      "kind": "list",
+      "tag": "core",
+      "tip": "Checks you drag in here never hold an item the seed needs, only filler and other junk. They stay in the shuffle, so they still change. If too many are excluded for the seed to be beatable, no seed is built.",
+      "default": [],
+      "max_items": 500,
+      "deps": [],
+      "wire_default": []
+    },
+    {
+      "id": "shuffle_smallkeys",
+      "num": 14,
+      "label": "Small Keys",
+      "group": "keys",
+      "kind": "choice",
+      "tag": "core",
+      "tip": "Where Small Keys can appear.",
+      "default": "dungeon",
+      "choices": [
+        {
+          "id": "remove",
+          "label": "Removed",
+          "tip": "The item is removed and the doors it opens start unlocked."
+        },
+        {
+          "id": "vanilla",
+          "label": "Vanilla spot",
+          "tip": "The item stays in its original location."
+        },
+        {
+          "id": "dungeon",
+          "label": "Own dungeon",
+          "tip": "The item appears somewhere in its own dungeon."
+        },
+        {
+          "id": "regional",
+          "label": "Same region",
+          "tip": "The item appears in its dungeon or a nearby area."
+        },
+        {
+          "id": "overworld",
+          "label": "Overworld only",
+          "tip": "The item appears outside of dungeons."
+        },
+        {
+          "id": "any_dungeon",
+          "label": "Any dungeon",
+          "tip": "The item appears in any dungeon."
+        },
+        {
+          "id": "keysanity",
+          "label": "Anywhere",
+          "tip": "The item can appear anywhere in the world."
+        }
+      ],
+      "deps": [],
+      "wire_default": "dungeon"
+    },
+    {
+      "id": "shuffle_bosskeys",
+      "num": 15,
+      "label": "Boss Keys",
+      "group": "keys",
+      "kind": "choice",
+      "tag": "core",
+      "tip": "Where dungeon Boss Keys can appear.",
+      "default": "dungeon",
+      "choices": [
+        {
+          "id": "remove",
+          "label": "Removed",
+          "tip": "The item is removed and the doors it opens start unlocked."
+        },
+        {
+          "id": "vanilla",
+          "label": "Vanilla spot",
+          "tip": "The item stays in its original location."
+        },
+        {
+          "id": "dungeon",
+          "label": "Own dungeon",
+          "tip": "The item appears somewhere in its own dungeon."
+        },
+        {
+          "id": "regional",
+          "label": "Same region",
+          "tip": "The item appears in its dungeon or a nearby area."
+        },
+        {
+          "id": "overworld",
+          "label": "Overworld only",
+          "tip": "The item appears outside of dungeons."
+        },
+        {
+          "id": "any_dungeon",
+          "label": "Any dungeon",
+          "tip": "The item appears in any dungeon."
+        },
+        {
+          "id": "keysanity",
+          "label": "Anywhere",
+          "tip": "The item can appear anywhere in the world."
+        }
+      ],
+      "deps": [],
+      "wire_default": "dungeon"
+    },
+    {
+      "id": "shuffle_mapcompass",
+      "num": 16,
+      "label": "Maps and Compasses",
+      "group": "keys",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Where Dungeon Maps and Compasses can appear.",
+      "default": "dungeon",
+      "choices": [
+        {
+          "id": "remove",
+          "label": "Removed",
+          "tip": "Maps and Compasses are removed and their effects are always on."
+        },
+        {
+          "id": "startwith",
+          "label": "Start with them",
+          "tip": "You begin with every Map and Compass."
+        },
+        {
+          "id": "vanilla",
+          "label": "Vanilla spot",
+          "tip": "They stay in their original locations."
+        },
+        {
+          "id": "dungeon",
+          "label": "Own dungeon",
+          "tip": "They appear in their own dungeon."
+        },
+        {
+          "id": "regional",
+          "label": "Same region",
+          "tip": "They appear in their dungeon or a nearby area."
+        },
+        {
+          "id": "overworld",
+          "label": "Overworld only",
+          "tip": "They appear outside of dungeons."
+        },
+        {
+          "id": "any_dungeon",
+          "label": "Any dungeon",
+          "tip": "They appear in any dungeon."
+        },
+        {
+          "id": "keysanity",
+          "label": "Anywhere",
+          "tip": "They can appear anywhere in the world."
+        }
+      ],
+      "deps": [],
+      "wire_default": "dungeon"
+    },
+    {
+      "id": "shuffle_hideoutkeys",
+      "num": 17,
+      "label": "Thieves' Hideout keys",
+      "group": "keys",
+      "kind": "choice",
+      "tag": "niche",
+      "tip": "Where the Small Keys of the Thieves' Hideout can appear.",
+      "default": "vanilla",
+      "choices": [
+        {
+          "id": "vanilla",
+          "label": "Vanilla spot",
+          "tip": "Each key stays with its carpenter."
+        },
+        {
+          "id": "regional",
+          "label": "Same region",
+          "tip": "The keys appear in the Fortress region."
+        },
+        {
+          "id": "overworld",
+          "label": "Overworld only",
+          "tip": "The keys appear outside of dungeons."
+        },
+        {
+          "id": "any_dungeon",
+          "label": "Any dungeon",
+          "tip": "The keys appear in any dungeon."
+        },
+        {
+          "id": "keysanity",
+          "label": "Anywhere",
+          "tip": "The keys can appear anywhere in the world."
+        }
+      ],
+      "deps": [],
+      "wire_default": "vanilla"
+    },
+    {
+      "id": "shuffle_ganon_bosskey",
+      "num": 18,
+      "label": "Ganon's Boss Key",
+      "group": "keys",
+      "kind": "choice",
+      "tag": "core",
+      "tip": "Where Ganon's Castle Boss Key is, or what earns it.",
+      "default": "dungeon",
+      "choices": [
+        {
+          "id": "remove",
+          "label": "Removed",
+          "tip": "The item is removed and the doors it opens start unlocked."
+        },
+        {
+          "id": "vanilla",
+          "label": "Vanilla spot",
+          "tip": "The item stays in its original location."
+        },
+        {
+          "id": "dungeon",
+          "label": "Own dungeon",
+          "tip": "The item appears somewhere in its own dungeon."
+        },
+        {
+          "id": "regional",
+          "label": "Same region",
+          "tip": "The item appears in its dungeon or a nearby area."
+        },
+        {
+          "id": "overworld",
+          "label": "Overworld only",
+          "tip": "The item appears outside of dungeons."
+        },
+        {
+          "id": "any_dungeon",
+          "label": "Any dungeon",
+          "tip": "The item appears in any dungeon."
+        },
+        {
+          "id": "keysanity",
+          "label": "Anywhere",
+          "tip": "The item can appear anywhere in the world."
+        },
+        {
+          "id": "stones",
+          "label": "Spiritual Stones",
+          "tip": "Collect a set number of Spiritual Stones."
+        },
+        {
+          "id": "medallions",
+          "label": "Medallions",
+          "tip": "Collect a set number of Medallions."
+        },
+        {
+          "id": "dungeons",
+          "label": "Dungeon rewards",
+          "tip": "Collect a set number of Stones and Medallions together."
+        },
+        {
+          "id": "tokens",
+          "label": "Gold Skulltula Tokens",
+          "tip": "Collect a set number of Gold Skulltula Tokens."
+        },
+        {
+          "id": "hearts",
+          "label": "Hearts",
+          "tip": "Reach a set number of heart containers."
+        }
+      ],
+      "deps": [],
+      "wire_default": "dungeon"
+    },
+    {
+      "id": "ganon_bosskey_stones",
+      "num": 19,
+      "label": "Stones for the key",
+      "group": "keys",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many Spiritual Stones award the key.",
+      "default": 3,
+      "min": 0,
+      "max": 3,
+      "deps": [
+        {
+          "on": "shuffle_ganon_bosskey",
+          "is": "stones"
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 3
+    },
+    {
+      "id": "ganon_bosskey_medallions",
+      "num": 20,
+      "label": "Medallions for the key",
+      "group": "keys",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many Medallions award the key.",
+      "default": 6,
+      "min": 0,
+      "max": 6,
+      "deps": [
+        {
+          "on": "shuffle_ganon_bosskey",
+          "is": "medallions"
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 6
+    },
+    {
+      "id": "ganon_bosskey_rewards",
+      "num": 21,
+      "label": "Rewards for the key",
+      "group": "keys",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many Stones and Medallions together award the key.",
+      "default": 9,
+      "min": 0,
+      "max": 9,
+      "deps": [
+        {
+          "on": "shuffle_ganon_bosskey",
+          "is": "dungeons"
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 9
+    },
+    {
+      "id": "ganon_bosskey_tokens",
+      "num": 22,
+      "label": "Tokens for the key",
+      "group": "keys",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many Gold Skulltula Tokens award the key.",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "deps": [
+        {
+          "on": "shuffle_ganon_bosskey",
+          "is": "tokens"
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 100
+    },
+    {
+      "id": "ganon_bosskey_hearts",
+      "num": 23,
+      "label": "Hearts for the key",
+      "group": "keys",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many hearts award the key.",
+      "default": 20,
+      "min": 4,
+      "max": 20,
+      "deps": [
+        {
+          "on": "shuffle_ganon_bosskey",
+          "is": "hearts"
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 20
+    },
+    {
+      "id": "bridge",
+      "num": 24,
+      "label": "Rainbow Bridge",
+      "group": "goal",
+      "kind": "choice",
+      "tag": "core",
+      "tip": "What it takes to make the Rainbow Bridge to Ganon's Castle appear.",
+      "default": "medallions",
+      "choices": [
+        {
+          "id": "open",
+          "label": "Always open",
+          "tip": "The bridge is there from the start."
+        },
+        {
+          "id": "vanilla",
+          "label": "Vanilla",
+          "tip": "The Shadow and Spirit Medallions and the Light Arrows are needed."
+        },
+        {
+          "id": "stones",
+          "label": "Spiritual Stones",
+          "tip": "Collect a set number of Spiritual Stones."
+        },
+        {
+          "id": "medallions",
+          "label": "Medallions",
+          "tip": "Collect a set number of Medallions."
+        },
+        {
+          "id": "dungeons",
+          "label": "Dungeon rewards",
+          "tip": "Collect a set number of Stones and Medallions together."
+        },
+        {
+          "id": "tokens",
+          "label": "Gold Skulltula Tokens",
+          "tip": "Collect a set number of Gold Skulltula Tokens."
+        },
+        {
+          "id": "hearts",
+          "label": "Hearts",
+          "tip": "Reach a set number of heart containers."
+        },
+        {
+          "id": "random",
+          "label": "Random",
+          "tip": "A random requirement other than tokens is chosen."
+        }
+      ],
+      "deps": [],
+      "unsupported": true,
+      "wire_default": "medallions"
+    },
+    {
+      "id": "bridge_stones",
+      "num": 25,
+      "label": "Stones for the bridge",
+      "group": "goal",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many Spiritual Stones open the bridge.",
+      "default": 3,
+      "min": 0,
+      "max": 3,
+      "deps": [
+        {
+          "on": "bridge",
+          "is": "stones"
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 3
+    },
+    {
+      "id": "bridge_medallions",
+      "num": 26,
+      "label": "Medallions for the bridge",
+      "group": "goal",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many Medallions open the bridge.",
+      "default": 6,
+      "min": 0,
+      "max": 6,
+      "deps": [
+        {
+          "on": "bridge",
+          "is": "medallions"
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 6
+    },
+    {
+      "id": "bridge_rewards",
+      "num": 27,
+      "label": "Rewards for the bridge",
+      "group": "goal",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many Stones and Medallions together open the bridge.",
+      "default": 9,
+      "min": 0,
+      "max": 9,
+      "deps": [
+        {
+          "on": "bridge",
+          "is": "dungeons"
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 9
+    },
+    {
+      "id": "bridge_tokens",
+      "num": 28,
+      "label": "Tokens for the bridge",
+      "group": "goal",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many Gold Skulltula Tokens open the bridge.",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "deps": [
+        {
+          "on": "bridge",
+          "is": "tokens"
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 100
+    },
+    {
+      "id": "bridge_hearts",
+      "num": 29,
+      "label": "Hearts for the bridge",
+      "group": "goal",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many hearts open the bridge.",
+      "default": 20,
+      "min": 4,
+      "max": 20,
+      "deps": [
+        {
+          "on": "bridge",
+          "is": "hearts"
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 20
+    },
+    {
+      "id": "trials_random",
+      "num": 30,
+      "label": "Random Ganon's Trials",
+      "group": "goal",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Pick the number of trials to clear at random.",
+      "default": false,
+      "deps": [],
+      "unsupported": true,
+      "wire_default": false
+    },
+    {
+      "id": "trials",
+      "num": 31,
+      "label": "Ganon's Trials",
+      "group": "goal",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many of the six trials in Ganon's Castle must be cleared.",
+      "default": 6,
+      "min": 0,
+      "max": 6,
+      "deps": [
+        {
+          "on": "trials_random",
+          "is": false
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 6
+    },
+    {
+      "id": "triforce_hunt",
+      "num": 32,
+      "label": "Triforce Hunt",
+      "group": "goal",
+      "kind": "toggle",
+      "tag": "core",
+      "tip": "Finish by collecting Triforce pieces instead of defeating Ganon.",
+      "default": false,
+      "deps": [],
+      "unsupported": true,
+      "wire_default": false
+    },
+    {
+      "id": "triforce_count_per_world",
+      "num": 33,
+      "label": "Triforce pieces in the pool",
+      "group": "goal",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many Triforce pieces are placed in the world.",
+      "default": 30,
+      "min": 1,
+      "max": 999,
+      "deps": [
+        {
+          "on": "triforce_hunt",
+          "is": true
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 30
+    },
+    {
+      "id": "triforce_goal_per_world",
+      "num": 34,
+      "label": "Triforce pieces needed",
+      "group": "goal",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many Triforce pieces you must collect. It cannot exceed the number in the pool.",
+      "default": 20,
+      "min": 1,
+      "max": 999,
+      "max_by": "triforce_count_per_world",
+      "deps": [
+        {
+          "on": "triforce_hunt",
+          "is": true
+        }
+      ],
+      "unsupported": true,
+      "wire_default": 20
+    },
+    {
+      "id": "starting_hearts",
+      "num": 35,
+      "label": "Starting hearts",
+      "group": "starting",
+      "kind": "number",
+      "tag": "common",
+      "tip": "How many heart containers you begin with. Any value other than 3 is written into the game start module.",
+      "default": 3,
+      "min": 1,
+      "max": 20,
+      "deps": [],
+      "wire_default": 3
+    },
+    {
+      "id": "starting_items",
+      "num": 36,
+      "label": "Starting items",
+      "group": "starting",
+      "kind": "multi",
+      "tag": "common",
+      "tip": "Items you begin the game with. One copy of each is taken out of the item pool and replaced by Rupee (1). Upgrades are ticked by tier and the highest ticked tier counts: Longshot means two progressive Hookshots, Big Quiver means the Bow and one quiver upgrade, Big Bullet Bag means the Slingshot and one bullet bag upgrade, Giant's Wallet means two wallet upgrades, Double Magic means two magic upgrades, Ocarina of Time means both ocarinas, Golden Gauntlets means all three strength upgrades. Bags start full. Bombchus need a bomb bag. Zelda's Letter cannot be given.",
+      "default": [],
+      "choices": [
+        {
+          "id": "ocarina",
+          "label": "Ocarina"
+        },
+        {
+          "id": "slingshot",
+          "label": "Slingshot"
+        },
+        {
+          "id": "boomerang",
+          "label": "Boomerang"
+        },
+        {
+          "id": "bow",
+          "label": "Bow"
+        },
+        {
+          "id": "bomb_bag",
+          "label": "Bomb Bag"
+        },
+        {
+          "id": "bombchus",
+          "label": "Bombchus"
+        },
+        {
+          "id": "hookshot",
+          "label": "Hookshot"
+        },
+        {
+          "id": "longshot",
+          "label": "Longshot"
+        },
+        {
+          "id": "megaton_hammer",
+          "label": "Megaton Hammer"
+        },
+        {
+          "id": "lens_of_truth",
+          "label": "Lens of Truth"
+        },
+        {
+          "id": "magic_meter",
+          "label": "Magic Meter"
+        },
+        {
+          "id": "dins_fire",
+          "label": "Din's Fire"
+        },
+        {
+          "id": "farores_wind",
+          "label": "Farore's Wind"
+        },
+        {
+          "id": "nayrus_love",
+          "label": "Nayru's Love"
+        },
+        {
+          "id": "fire_arrows",
+          "label": "Fire Arrows"
+        },
+        {
+          "id": "ice_arrows",
+          "label": "Ice Arrows"
+        },
+        {
+          "id": "light_arrows",
+          "label": "Light Arrows"
+        },
+        {
+          "id": "iron_boots",
+          "label": "Iron Boots"
+        },
+        {
+          "id": "hover_boots",
+          "label": "Hover Boots"
+        },
+        {
+          "id": "goron_tunic",
+          "label": "Goron Tunic"
+        },
+        {
+          "id": "zora_tunic",
+          "label": "Zora Tunic"
+        },
+        {
+          "id": "mirror_shield",
+          "label": "Mirror Shield"
+        },
+        {
+          "id": "bottle",
+          "label": "Empty Bottle"
+        },
+        {
+          "id": "magic_beans",
+          "label": "Magic Beans"
+        },
+        {
+          "id": "zeldas_letter",
+          "label": "Zelda's Letter"
+        },
+        {
+          "id": "stone_of_agony",
+          "label": "Echo Gem (Stone of Agony)"
+        },
+        {
+          "id": "gerudo_card",
+          "label": "Gerudo Card"
+        },
+        {
+          "id": "goron_bracelet",
+          "label": "Goron's Bracelet"
+        },
+        {
+          "id": "silver_scale",
+          "label": "Silver Scale"
+        },
+        {
+          "id": "adult_wallet",
+          "label": "Adult's Wallet"
+        },
+        {
+          "id": "kokiri_sword",
+          "label": "Kokiri Sword"
+        },
+        {
+          "id": "deku_shield",
+          "label": "Deku Shield"
+        },
+        {
+          "id": "big_bullet_bag",
+          "label": "Big Bullet Bag"
+        },
+        {
+          "id": "biggest_bullet_bag",
+          "label": "Biggest Bullet Bag"
+        },
+        {
+          "id": "big_quiver",
+          "label": "Big Quiver"
+        },
+        {
+          "id": "biggest_quiver",
+          "label": "Biggest Quiver"
+        },
+        {
+          "id": "big_bomb_bag",
+          "label": "Big Bomb Bag"
+        },
+        {
+          "id": "biggest_bomb_bag",
+          "label": "Biggest Bomb Bag"
+        },
+        {
+          "id": "deku_sticks",
+          "label": "Deku Sticks"
+        },
+        {
+          "id": "big_stick_bag",
+          "label": "Bigger Stick Capacity"
+        },
+        {
+          "id": "biggest_stick_bag",
+          "label": "Biggest Stick Capacity"
+        },
+        {
+          "id": "deku_nuts",
+          "label": "Deku Nuts"
+        },
+        {
+          "id": "big_nut_bag",
+          "label": "Bigger Nut Capacity"
+        },
+        {
+          "id": "biggest_nut_bag",
+          "label": "Biggest Nut Capacity"
+        },
+        {
+          "id": "silver_gauntlets",
+          "label": "Silver Gauntlets"
+        },
+        {
+          "id": "golden_gauntlets",
+          "label": "Golden Gauntlets"
+        },
+        {
+          "id": "golden_scale",
+          "label": "Golden Scale"
+        },
+        {
+          "id": "giant_wallet",
+          "label": "Giant's Wallet"
+        },
+        {
+          "id": "double_magic",
+          "label": "Double Magic"
+        },
+        {
+          "id": "ocarina_of_time",
+          "label": "Ocarina of Time"
+        },
+        {
+          "id": "two_bottles",
+          "label": "Two Empty Bottles"
+        },
+        {
+          "id": "three_bottles",
+          "label": "Three Empty Bottles"
+        },
+        {
+          "id": "four_bottles",
+          "label": "Four Empty Bottles"
+        },
+        {
+          "id": "hylian_shield",
+          "label": "Hylian Shield"
+        }
+      ],
+      "deps": [],
+      "wire_default": []
+    },
+    {
+      "id": "starting_songs",
+      "num": 37,
+      "label": "Starting songs",
+      "group": "starting",
+      "kind": "multi",
+      "tag": "common",
+      "tip": "Songs you already know when the game starts. Each one is taken out of the item pool when its lesson is shuffled. Playing them still needs an Ocarina.",
+      "default": [],
+      "choices": [
+        {
+          "id": "zeldas_lullaby",
+          "label": "Zelda's Lullaby"
+        },
+        {
+          "id": "eponas_song",
+          "label": "Epona's Song"
+        },
+        {
+          "id": "sarias_song",
+          "label": "Saria's Song"
+        },
+        {
+          "id": "suns_song",
+          "label": "Sun's Song"
+        },
+        {
+          "id": "song_of_time",
+          "label": "Song of Time"
+        },
+        {
+          "id": "song_of_storms",
+          "label": "Song of Storms"
+        },
+        {
+          "id": "minuet_of_forest",
+          "label": "Minuet of Forest"
+        },
+        {
+          "id": "bolero_of_fire",
+          "label": "Bolero of Fire"
+        },
+        {
+          "id": "serenade_of_water",
+          "label": "Serenade of Water"
+        },
+        {
+          "id": "requiem_of_spirit",
+          "label": "Requiem of Spirit"
+        },
+        {
+          "id": "nocturne_of_shadow",
+          "label": "Nocturne of Shadow"
+        },
+        {
+          "id": "prelude_of_light",
+          "label": "Prelude of Light"
+        }
+      ],
+      "deps": [],
+      "wire_default": []
+    },
+    {
+      "id": "shuffle_rewards",
+      "num": 38,
+      "label": "Story and NPC rewards",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Whether the items that NPCs, minigames, Great Fairies and story scenes hand out are shuffled. This is on by default. The Spiritual Stones and Medallions from the bosses and Rauru stay in place unless Stones and Medallions is also on. Songs have their own setting.",
+      "default": "supported",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Vanilla",
+          "tip": "These rewards keep their original items."
+        },
+        {
+          "id": "supported",
+          "label": "Supported rewards",
+          "tip": "The rewards whose event the tool can edit."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "shuffle_boss_hearts",
+      "num": 39,
+      "label": "Boss Heart Containers",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Whether the Heart Containers that bosses leave behind join the item pool. Each one becomes a chest that holds a random item.",
+      "default": true,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_songs",
+      "num": 40,
+      "label": "Songs",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Whether the songs you learn from NPCs and Sheik are shuffled. The lessons still play the usual melody scene. A song found anywhere else is handed out like an item with its get window and shows Sheik's harp. Scarecrow's Song is never shuffled. Experimental, untested in the game.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Vanilla",
+          "tip": "Every song comes from its usual teacher."
+        },
+        {
+          "id": "own",
+          "label": "Song locations",
+          "tip": "The songs are shuffled among the places that teach songs."
+        },
+        {
+          "id": "anywhere",
+          "label": "Anywhere",
+          "tip": "Songs can appear anywhere, also in pots, crates, freestanding spots and at Gold Skulltulas when those are shuffled, and song locations can hold any item."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "gossip_hints",
+      "num": 41,
+      "label": "Gossip stone hints",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Every gossip stone tells you where an important item lies. The stones need no Mask of Truth text change, only the words are replaced.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "faster_chests",
+      "num": 42,
+      "label": "Faster item pickups",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Shortens the waiting time in chest openings and item pickup scenes, and big chests open with the short small chest animation instead of the long big chest cutscene, like the OoTR option Fast Chest Cutscenes. The text, the item and the dungeon map, compass and boss key credit are the same.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "start_reward",
+      "num": 43,
+      "label": "Start with a reward",
+      "group": "starting",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Begin the game already holding one random Spiritual Stone or Medallion. The vanilla copy still exists.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "No reward",
+          "tip": "You start with no stones or medallions."
+        },
+        {
+          "id": "stone",
+          "label": "A Spiritual Stone",
+          "tip": "One random Spiritual Stone."
+        },
+        {
+          "id": "medal",
+          "label": "A Medallion",
+          "tip": "One random Medallion."
+        },
+        {
+          "id": "any",
+          "label": "Either",
+          "tip": "One random Stone or Medallion."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "skip_intro",
+      "num": 44,
+      "label": "Skip the opening cutscenes",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "A new game skips the opening movie and the wake up scene in Link's house, and you get control right away.",
+      "default": true,
+      "deps": [],
+      "wire_default": true
+    },
+    {
+      "id": "chests_match_contents",
+      "num": 45,
+      "label": "Chest size matches contents",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Chests holding major items, the items that can unlock progress, and boss keys become big chests, and chests holding anything else (rupees, ammo, hearts, maps, compasses and small keys) become small chests, like the OoTR option Chest Appearance Matches Contents. Only the plain wooden chests change; chests that run a story scene, invisible chests and the minigame chests keep their size. A big chest is wider than a small one, so a chest that grows may stand closer to a wall. Experimental, untested in the game.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_potion_shop",
+      "num": 46,
+      "label": "Market Potion Shop bottle and Red Potion",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "The Market Potion Shop keeper's free empty bottle and the Red Potion he pours as thanks for the escaped bug become two shuffled checks, and one more Bottle joins the pool. Both checks need a child who has met Zelda, by day, who carries an empty bottle, because while the free bottle holds another item he starts the bug tutorial only for a child with an empty bottle. His shelves still open after the tutorial.",
+      "default": false,
+      "deps": [
+        {
+          "on": "shuffle_rewards",
+          "is": "supported"
+        }
+      ],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_rewards_extra",
+      "num": 51,
+      "label": "More NPC rewards",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Also shuffle the rewards that need bigger event edits: the 20 token Skulltula reward, Biggoron and Medigoron.",
+      "default": true,
+      "deps": [
+        {
+          "on": "shuffle_rewards",
+          "is": "supported"
+        }
+      ],
+      "disabled": false,
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_skulltulas",
+      "num": 52,
+      "label": "Gold Skulltulas",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Whether Gold Skulltulas drop random items and their tokens join the item pool. A skulltula can drop items that the game has a pickup for and key items whose pickup pack is built, as a kit pickup that plays the get window. A killed skulltula stays gone only once its dropped item is picked up, and it comes back if the item is left behind.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Vanilla",
+          "tip": "Every skulltula drops its token."
+        },
+        {
+          "id": "pinned",
+          "label": "Confident matches",
+          "tip": "Only the skulltulas whose remake actor is known for sure are shuffled."
+        },
+        {
+          "id": "matched",
+          "label": "Confident and pooled",
+          "tip": "Also the pools of skulltulas that share the same logic, and the skulltulas that our hash research pairs with their spot. The skulltulas whose spot is still unsure only drop minor items such as rupees and hearts."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "shuffle_trade_checks",
+      "num": 53,
+      "label": "Adult trade quest checks",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Each of the ten adult trade quest hand ins also gives one shuffled item the first time. The trade items themselves stay in their vanilla order.",
+      "default": false,
+      "deps": [
+        {
+          "on": "shuffle_rewards",
+          "is": "supported"
+        }
+      ],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_scrubs_a",
+      "num": 54,
+      "label": "One time scrub sales",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Also shuffle the Business Scrubs that already sell one item once: the Death Mountain Crater heart scrub and the Lost Woods stick and nut bag scrubs. The price stays and the sale text still names the old item.",
+      "default": false,
+      "deps": [
+        {
+          "on": "shuffle_rewards",
+          "is": "supported"
+        }
+      ],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_scrubs_b",
+      "num": 56,
+      "label": "Menu scrubs as one time sales",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Also shuffle the Business Scrubs in the Lost Woods scrub grotto and in Jabu Jabu's Belly. A scrub that holds another item sells it once for 20 or 30 rupees instead of its menu, and its sale text still names a heart piece.",
+      "default": false,
+      "deps": [
+        {
+          "on": "shuffle_rewards",
+          "is": "supported"
+        }
+      ],
+      "wire_default": false
+    },
+    {
+      "id": "bombchus_in_logic",
+      "num": 57,
+      "label": "Bombchus in logic (experimental)",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Experimental. Bombchus count as explosives in the seed logic, so walls, switches and enemies that need an explosive can be handled with Bombchus and no Bomb Bag. This follows the OoTR option that considers Bombchus in logic. Only the logic side is done here, the remake gets no separate Bombchu bag and no Bombchu drops. Caution: in our test of the remake, Bombchus only worked once a Bomb Bag and its ammo maximum were set, and a Bombchu pickup gave a count of 0 without them. The game is also reported to gate Bombchu use on a bag or a defeated Dodongo. A seed with this ticked may expect Bombchus where the game will not let you use them.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_shops",
+      "num": 58,
+      "label": "Shopsanity",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Whether the shelves of the eight shelf shops sell shuffled goods or random items, like shopsanity in the N64 randomizer. A slot that sells a random item is a special deal. The Happy Mask Shop and the Potion Shops get no special deals. Prices above 200 rupees need a bigger wallet in the logic. Experimental, none of these edits are tested in the game yet except one Kokiri Shop deal.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Off",
+          "tip": "Every shop sells its usual goods."
+        },
+        {
+          "id": "shuffle",
+          "label": "0 Items",
+          "tip": "The usual shop goods move between the shops and keep their prices, nothing new is sold."
+        },
+        {
+          "id": "deals_1",
+          "label": "1 Item",
+          "tip": "One slot in each shop is a special deal that sells a random item once, the other slots sell shuffled shop goods."
+        },
+        {
+          "id": "deals_2",
+          "label": "2 Items",
+          "tip": "Two slots in each shop are special deals, the other slots sell shuffled shop goods."
+        },
+        {
+          "id": "deals_3",
+          "label": "3 Items",
+          "tip": "Three slots in each shop are special deals, the other slots sell shuffled shop goods."
+        },
+        {
+          "id": "deals_4",
+          "label": "4 Items",
+          "tip": "Four slots in each shop are special deals, the other slots sell shuffled shop goods."
+        },
+        {
+          "id": "random",
+          "label": "Random",
+          "tip": "Each shop gets 0 to 4 special deals, the Kokiri Shop at least one."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "shuffle_cows",
+      "num": 65,
+      "label": "Link's House and Gerudo Valley cows",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "The cow in Link's House and the cow in Gerudo Valley each give one extra shuffled item the first time their milk scene starts, with or without a bottle. The milk stays vanilla and stays repeatable. The other cows have their own setting.",
+      "default": false,
+      "deps": [
+        {
+          "on": "shuffle_rewards",
+          "is": "supported"
+        }
+      ],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_cows_other",
+      "num": 66,
+      "label": "Other cows",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "The six other cows each give one extra shuffled item the first time their milk scene starts, with or without a bottle: the Gerudo Fortress cow, the Death Mountain Trail and Hyrule Field grotto cows, the cow behind Impa's house and the two Lon Lon Ranch stable cows. The five ordinary cows become actor classes of their own. The milk stays vanilla and stays repeatable. Experimental, untested in the game.",
+      "default": false,
+      "deps": [
+        {
+          "on": "shuffle_rewards",
+          "is": "supported"
+        }
+      ],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_beehives",
+      "num": 67,
+      "label": "Beehives",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Whether the seven beehives in the covered hole of Kakariko Village hold random items. They are the only beehives in the remake that drop an item. Key items whose pickup pack is built can sit in a hive. A shuffled hive gives its item once and stays fallen in the save. An item you do not pick up is lost and can make the seed unbeatable, so save before bringing down hives that may hold key items. A hive needs an explosive to open the hole and then the Boomerang, the Hookshot or a bow to bring down. Experimental, untested in the game.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "skip_cutscenes",
+      "num": 70,
+      "label": "Skippable cutscenes",
+      "group": "world",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Removes the lock that stops the player from skipping some cutscenes. Most cutscenes can already be skipped by holding the skip button, only eight are locked.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Vanilla",
+          "tip": "The locked cutscenes stay locked."
+        },
+        {
+          "id": "story",
+          "label": "Opening and credits",
+          "tip": "The opening movie and the first credits movie can be skipped. The six title screen demos stay locked."
+        },
+        {
+          "id": "all",
+          "label": "All locks",
+          "tip": "Also unlocks the six title screen demos. Pressing the skip button on the title screen may then skip a demo."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "anju_one_cucco",
+      "num": 71,
+      "label": "Anju needs one cucco",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Anju in Kakariko Village counts the cucco game as won when one cucco is in the pen instead of seven. The Bottle reward is the same. The logic needs one cucco too.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "big_poe_one",
+      "num": 72,
+      "label": "Big poe bottle at the first big poe",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "The Ghost Shop owner in the Market gives the Bottle for the first big poe, where the game wants five. The golden reward after ten big poes is unchanged. The logic needs one big poe.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_treasure_reward",
+      "num": 73,
+      "label": "Treasure Chest Game reward",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Whether the final reward of the Market Treasure Chest Game, a Piece of Heart, holds a random item. Only the first win gives it, later wins give the usual red rupee. The five rooms keep their keys and rupees. Only unique items that do nothing when found twice can be placed there, so no upgrades, ammo, bottles or keys.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_dungeon_rewards",
+      "num": 74,
+      "label": "Stones and Medallions",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Also shuffle the three Spiritual Stones and six Medallions that the bosses and Rauru hand out. When this is off, every boss and Rauru give their usual Stone or Medallion, and no Stone or Medallion turns up anywhere else.",
+      "default": false,
+      "deps": [
+        {
+          "on": "shuffle_rewards",
+          "is": "supported"
+        }
+      ],
+      "wire_default": false
+    },
+    {
+      "id": "jabu_open",
+      "num": 75,
+      "label": "Jabu Jabu's Belly open",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Jabu Jabu opens his mouth without a fish, so no fish and no bottle are needed to enter Jabu Jabu's Belly. King Zora still has to be moved first unless Zora's Fountain is open.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "time_always_passes",
+      "num": 76,
+      "label": "Time always passes",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "The day and night clock runs from the start instead of waiting for Kaepora in Hyrule Field and Impa's send off, so night can be reached before meeting Zelda.",
+      "default": true,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "early_beds",
+      "num": 77,
+      "label": "Beds before Zelda",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Beds offer Sleep until morning and Sleep until night before the Zelda meeting.",
+      "default": false,
+      "deps": [
+        {
+          "on": "time_always_passes",
+          "is": true
+        }
+      ],
+      "wire_default": false
+    },
+    {
+      "id": "navi_return",
+      "num": 78,
+      "label": "Return with Navi",
+      "group": "world",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Calling Navi with the D-pad asks whether to head back, like the original game restarting a saved file at the dungeon entrance, in Kokiri Forest or in the Temple of Time. Needs no item. The D-pad calls Navi from the start of a new game, and her room tutorial hints are replaced by the question; enemy hints while targeting stay. Boss rooms, miniboss rooms, the boss rush and the final battle never offer it, since leaving a fight that way left the save button disabled. Experimental, untested in the game.",
+      "default": "everywhere",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Off",
+          "tip": "Navi stays quiet when she has no hint."
+        },
+        {
+          "id": "dungeons",
+          "label": "Dungeons",
+          "tip": "Inside a dungeon, Navi offers a trip back to the dungeon entrance."
+        },
+        {
+          "id": "everywhere",
+          "label": "Dungeons and overworld",
+          "tip": "Also outside dungeons: back to Kokiri Forest as a child, or the Temple of Time as an adult."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "bunny_hood",
+      "num": 79,
+      "label": "Bunny Hood effect",
+      "group": "world",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Gives the Bunny Hood the speed boost it has in Majora's Mask, like the OoTR option of the same name. Works for child and adult Link. Done in the player's AI graphs, with no code patch: while the hood is worn, Link's forward speed is multiplied by 1.5 each frame, up to a cap that is higher for adult Link. Experimental.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "No effect",
+          "tip": "The Bunny Hood is only a mask, as in the original game."
+        },
+        {
+          "id": "speed",
+          "label": "Faster running",
+          "tip": "Link runs 1.5 times as fast while wearing the Bunny Hood."
+        },
+        {
+          "id": "jump",
+          "label": "Faster running and longer jumps",
+          "tip": "Link also leaves the ground 1.5 times as fast when jumping, so jumps go further."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "misc_hints",
+      "num": 80,
+      "label": "Character hints",
+      "group": "world",
+      "kind": "multi",
+      "tag": "common",
+      "tip": "Characters who know something tell you, in their own words, like the OoTR option of the same name. Altar: the Temple of Time altar says where each medallion rests. Dampé's diary: says where a Progressive Hookshot is. House of Skulltula: the cursed rich man names each token reward. Frogs: the Zora's River frogs name the prize of their ocarina game and of the rainy song. Great Fairies: each fairy names what she grants next to her price. Sheik: while waiting in the Temple of Time, Sheik says where the Light Arrows are. Malon: says where the Weird Egg went, only while the Kakariko gate starts closed. Mido: lets slip where the Kokiri Sword is. Saria: when you meet her in the Sacred Forest Meadow, she says where the Magic Meter is. Only the words change, in every language, with the hint itself in English. Experimental, untested in the game.",
+      "default": [],
+      "choices": [
+        {
+          "id": "altar",
+          "label": "Temple of Time altar"
+        },
+        {
+          "id": "dampe_diary",
+          "label": "Dampé's diary"
+        },
+        {
+          "id": "skulltulas",
+          "label": "House of Skulltula"
+        },
+        {
+          "id": "frogs",
+          "label": "Zora's River frogs"
+        },
+        {
+          "id": "great_fairies",
+          "label": "Great Fairies"
+        },
+        {
+          "id": "sheik",
+          "label": "Sheik"
+        },
+        {
+          "id": "malon",
+          "label": "Malon"
+        },
+        {
+          "id": "mido",
+          "label": "Mido"
+        },
+        {
+          "id": "saria",
+          "label": "Saria"
+        }
+      ],
+      "deps": [],
+      "wire_default": []
+    },
+    {
+      "id": "skip_epona_race",
+      "num": 81,
+      "label": "Skip Epona's race",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Learning Epona's Song is enough to own Epona, with no ranch visit and no race against Ingo. The first time adult Link plays the song where a horse can be ridden, Epona is registered as his horse and comes, and the Epona quest is marked complete. Experimental, untested in the game.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "skip_mask_quest",
+      "num": 82,
+      "label": "Skip the mask trading quest",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "The Happy Mask Shop quest starts complete, like the OoTR option Complete Mask Quest: once the shop opens with Zelda's Letter, every mask can be borrowed right away, including the Mask of Truth, without selling the Keaton, Skull, Spooky and Bunny masks first. Selling masks for rupees goes away, which costs no check. Experimental, untested in the game.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "plant_beans",
+      "num": 83,
+      "label": "Magic beans planted",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Every magic bean patch starts planted, like the OoTR option Plant Magic Beans, so the adult bean platforms are there from the start. The Magic Bean leaves the item pool, and the bean salesman in Zora's River has one sale left, for 60 rupees, holding a random item when NPC rewards are shuffled. Experimental, untested in the game.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "gerudo_bridge_open",
+      "num": 84,
+      "label": "Gerudo Valley bridge repaired",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Opens the way to Gerudo Fortress: the broken bridge in Gerudo Valley is repaired from the start, so adult Link can cross without Epona or the Longshot. The carpenters in the Thieves' Hideout are not rescued, so the guards, the rescue and the Gerudo Membership Card stay as they are. Experimental, untested in the game.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_entrances",
+      "num": 85,
+      "label": "Entrances",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Which doors and transitions lead somewhere else. Entrances are coupled, so the way back always returns you to the door you came in by. Experimental, untested in the game. Only Off and Dungeons work in this build.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Vanilla",
+          "tip": "Every entrance leads where it always does."
+        },
+        {
+          "id": "dungeons",
+          "label": "Dungeons",
+          "tip": "The eleven dungeon doors lead to other dungeons: Deku Tree, Dodongo's Cavern, Jabu Jabu's Belly, Bottom of the Well, Ice Cavern, Gerudo Training Ground and the Forest, Fire, Water, Shadow and Spirit Temples. Ganon's Castle, boss rooms, blue warps and warp songs stay. Experimental, untested in the game."
+        },
+        {
+          "id": "overworld",
+          "label": "Overworld",
+          "tip": "The area to area transitions of the overworld lead to other areas. Not built yet, a seed with this is refused."
+        },
+        {
+          "id": "everything",
+          "label": "Everything",
+          "tip": "Dungeons, overworld transitions and later interiors and grottos, each kept in its own pool. Not built yet, a seed with this is refused."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "shuffle_rocks",
+      "num": 86,
+      "label": "Small Rocks",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Which small liftable rocks hold random items. The adult and the child copy of a rock are separate checks. Key items whose pickup pack is built can sit under a rock. A shuffled rock gives its item once and stays broken in the save. An item you do not pick up is lost, also when a thrown rock drops it out of reach, and that can make the seed unbeatable, so save before lifting rocks that may hold key items. Experimental, untested in the game.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Off",
+          "tip": "These checks keep their original items."
+        },
+        {
+          "id": "overworld",
+          "label": "Overworld only",
+          "tip": "Only checks outside dungeons are shuffled."
+        },
+        {
+          "id": "dungeons",
+          "label": "Dungeons only",
+          "tip": "Only checks inside dungeons are shuffled."
+        },
+        {
+          "id": "all",
+          "label": "Everywhere",
+          "tip": "Every check of this kind is shuffled."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "shuffle_grass",
+      "num": 87,
+      "label": "Grass",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Which grass tufts hold random items, in the overworld and in the Deku Tree and the Bottom of the Well. Key items whose pickup pack is built can sit in grass. A shuffled tuft gives its item once and stays cut in the save. An item you do not pick up is lost and can make the seed unbeatable, so save before cutting grass that may hold key items. The bug grass of the Lost Woods is left alone. Experimental, untested in the game.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Off",
+          "tip": "These checks keep their original items."
+        },
+        {
+          "id": "overworld",
+          "label": "Overworld only",
+          "tip": "Only checks outside dungeons are shuffled."
+        },
+        {
+          "id": "dungeons",
+          "label": "Dungeons only",
+          "tip": "Only checks inside dungeons are shuffled."
+        },
+        {
+          "id": "all",
+          "label": "Everywhere",
+          "tip": "Every check of this kind is shuffled."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "shuffle_silver_rupees",
+      "num": 90,
+      "label": "Silver rupees",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "The silver rupees of five rooms become items: the Forest and Light Trials in Ganon's Castle, the Ice Cavern push block room, the Bottom of the Well basement and the Gerudo Training Ground slopes room. Each room has five Silver Rupee items that are found in chests anywhere, and the room opens when you have found all five. The spots where the silver rupees hung hold other rupees. Needs Chests shuffled, because the Silver Rupee items are only found in chests. Experimental, untested in the game.",
+      "default": false,
+      "deps": [
+        {
+          "on": "shuffle_chests",
+          "not": "off"
+        }
+      ],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_frog_songs",
+      "num": 93,
+      "label": "Zora's River frog songs",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "The frogs in Zora's River give one shuffled item the first time you play each of Zelda's Lullaby, Epona's Song, Saria's Song, the Sun's Song and the Song of Time to them, in place of the rupees. The Song of Storms Heart Piece is a check of its own as before.",
+      "default": false,
+      "deps": [
+        {
+          "on": "shuffle_rewards",
+          "is": "supported"
+        }
+      ],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_frog_bug_heart",
+      "num": 94,
+      "label": "Zora's River frog bug game Heart Piece",
+      "group": "shuffle",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "The first win of the frog bug game in Zora's River, which opens after all six frog songs, gives a shuffled item in place of the Heart Piece. Later wins still give a Blue Rupee.",
+      "default": false,
+      "deps": [
+        {
+          "on": "shuffle_rewards",
+          "is": "supported"
+        }
+      ],
+      "wire_default": false
+    },
+    {
+      "id": "shopsanity_prices",
+      "num": 95,
+      "label": "Shopsanity Prices",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "The price range of special deals, named by the wallet that can pay the highest price. The remake's wallets hold 200, 500 and 1000 rupees. Prices lean to the middle of the range, in steps of 5 rupees. Kokiri Shop deals never cost more than 200, so the Kokiri Sword and other early items stay in reach. Shop goods always keep their own price.",
+      "default": "starting",
+      "choices": [
+        {
+          "id": "affordable",
+          "label": "Affordable",
+          "tip": "Every special deal costs 10 rupees."
+        },
+        {
+          "id": "starting",
+          "label": "Starting Wallet",
+          "tip": "10 to 200 rupees, no wallet upgrade needed."
+        },
+        {
+          "id": "adult",
+          "label": "Adult Wallet",
+          "tip": "10 to 500 rupees, the logic asks for the Adult's Wallet above 200."
+        },
+        {
+          "id": "giant",
+          "label": "Giant's Wallet",
+          "tip": "10 to 995 rupees, the logic asks for the Giant's Wallet above 500."
+        }
+      ],
+      "deps": [
+        {
+          "on": "shuffle_shops",
+          "in": [
+            "deals_1",
+            "deals_2",
+            "deals_3",
+            "deals_4",
+            "random"
+          ]
+        }
+      ],
+      "wire_default": "starting"
+    },
+    {
+      "id": "deku_bridge_safe",
+      "num": 96,
+      "label": "Deku Tree bridge never breaks",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "The wooden bridge in the Deku Tree slingshot room stays up when Link walks, rolls or jumps on it, so you never drop into the pit below it. Nothing else in the dungeon changes and the logic is the same, because the room never needed the bridge to break. Without the Slingshot the jump across has a window of about nine frames, so this keeps the room fair when the chests there hold other items. A bridge that already broke in a save stays broken. Experimental, untested in the game.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "shuffle_merchants",
+      "num": 97,
+      "label": "Shuffle Merchants",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "Whether the merchants sell a random item. Medigoron is the only one of All But Beans that is built; the Bean Merchant needs Skip Planting Beans.",
+      "default": "off",
+      "choices": [
+        {
+          "id": "off",
+          "label": "Off",
+          "tip": "Medigoron and the Bean Merchant sell their usual items."
+        },
+        {
+          "id": "beans",
+          "label": "Bean Merchant Only",
+          "tip": "The Bean Merchant sells a random item, when Skip Planting Beans is on."
+        },
+        {
+          "id": "no_beans",
+          "label": "All But Beans",
+          "tip": "Medigoron sells a random item."
+        },
+        {
+          "id": "all",
+          "label": "All",
+          "tip": "Medigoron, and the Bean Merchant when Skip Planting Beans is on, sell a random item."
+        }
+      ],
+      "deps": [],
+      "wire_default": "off"
+    },
+    {
+      "id": "scrub_prices",
+      "num": 98,
+      "label": "Scrubs Prices",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "What the shuffled scrubs charge.",
+      "default": "vanilla",
+      "choices": [
+        {
+          "id": "vanilla",
+          "label": "Vanilla",
+          "tip": "The scrub's original price."
+        },
+        {
+          "id": "cheap",
+          "label": "Cheap Balanced",
+          "tip": "0 to 95 rupees, favoring low prices."
+        },
+        {
+          "id": "fixed",
+          "label": "Fixed",
+          "tip": "One price for every shuffled scrub."
+        }
+      ],
+      "deps": [],
+      "wire_default": "vanilla"
+    },
+    {
+      "id": "scrub_price_fixed",
+      "num": 99,
+      "label": "Scrubs Fixed Price",
+      "group": "shuffle",
+      "kind": "number",
+      "tag": "common",
+      "tip": "The price of every shuffled scrub when Scrubs Prices is Fixed.",
+      "default": 10,
+      "min": 0,
+      "max": 99,
+      "deps": [
+        {
+          "on": "scrub_prices",
+          "is": "fixed"
+        }
+      ],
+      "wire_default": 10
+    },
+    {
+      "id": "scrub_hint_text",
+      "num": 100,
+      "label": "Scrub Hint Text",
+      "group": "world",
+      "kind": "toggle",
+      "tag": "common",
+      "tip": "Shuffled scrubs name the item they really sell. Off, they call it a Mystery Item. The price they say is always the price they take.",
+      "default": false,
+      "deps": [],
+      "wire_default": false
+    },
+    {
+      "id": "merchant_prices",
+      "num": 101,
+      "label": "Merchant Prices",
+      "group": "shuffle",
+      "kind": "choice",
+      "tag": "common",
+      "tip": "What the shuffled merchants charge.",
+      "default": "vanilla",
+      "choices": [
+        {
+          "id": "vanilla",
+          "label": "Vanilla",
+          "tip": "The merchant's usual price."
+        },
+        {
+          "id": "cheap",
+          "label": "Cheap Balanced",
+          "tip": "0 to 95 rupees, favoring low prices."
+        },
+        {
+          "id": "fixed",
+          "label": "Fixed",
+          "tip": "One price for every shuffled merchant."
+        }
+      ],
+      "deps": [],
+      "wire_default": "vanilla"
+    },
+    {
+      "id": "merchant_price_fixed",
+      "num": 102,
+      "label": "Merchant Fixed Price",
+      "group": "shuffle",
+      "kind": "number",
+      "tag": "common",
+      "tip": "The price of every shuffled merchant when Merchant Prices is Fixed.",
+      "default": 10,
+      "min": 0,
+      "max": 99,
+      "deps": [
+        {
+          "on": "merchant_prices",
+          "is": "fixed"
+        }
+      ],
+      "wire_default": 10
+    }
+  ],
+  "menu": [
+    {
+      "id": "win",
+      "label": "Logic / Goal",
+      "heading": "Randomizer",
+      "sections": [
+        {
+          "label": "Logic",
+          "ids": [
+            "logic_rules",
+            "starting_age",
+            "plant_beans",
+            "skip_epona_race"
+          ],
+          "hidden": [
+            "bombchus_in_logic"
+          ],
+          "items": [
+            {
+              "id": "logic_rules",
+              "view": {
+                "label": "No Logic",
+                "tip": "Item placement is completely random without any verification for obtainability. MAY BE IMPOSSIBLE TO BEAT.",
+                "opts": [
+                  {
+                    "label": "Off",
+                    "ours": "glitchless",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "On",
+                    "ours": "no_logic",
+                    "live": false,
+                    "needs": ""
+                  }
+                ],
+                "kind": "check"
+              }
+            },
+            {
+              "id": "starting_age",
+              "view": {
+                "label": "Starting Age",
+                "tip": "Choose which age Link will start as.\n\nStarting as adult means you start with the Master Sword in your inventory.\nThe child option is forcefully set if it would conflict with other options.",
+                "opts": [
+                  {
+                    "label": "Child",
+                    "ours": "child",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Adult",
+                    "ours": "adult",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Random",
+                    "ours": "random",
+                    "live": false,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "stub": "Blue Fire Arrows",
+              "kind": "toggle",
+              "tip": "Ice Arrows act like Blue Fire, making them able to melt red ice. Item placement logic will respect this option, so it might be required to use this to progress."
+            },
+            {
+              "stub": "Sunlight Arrows",
+              "kind": "toggle",
+              "tip": "Light Arrows can be used to light up the sun switches instead of using the Mirror Shield. Item placement logic will respect this option, so it might be required to use this to progress."
+            },
+            {
+              "stub": "Full Wallets",
+              "kind": "toggle",
+              "tip": "Start with a full wallet. All wallet upgrades come filled with rupees."
+            },
+            {
+              "id": "plant_beans",
+              "view": {
+                "label": "Skip Planting Beans",
+                "tip": "Beans will be planted once you find beans.\nIf bean souls are shuffled, you must still find the soul.",
+                "opts": [
+                  {
+                    "label": "Off",
+                    "ours": "false",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "On",
+                    "ours": "true",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "check"
+              }
+            },
+            {
+              "id": "skip_epona_race",
+              "view": {
+                "label": "Skip Epona Race",
+                "tip": "Epona can be summoned with Epona's Song without needing to race Ingo.",
+                "opts": [
+                  {
+                    "label": "Don't Skip",
+                    "ours": "false",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Skip",
+                    "ours": "true",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "check"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Goal",
+          "ids": [
+            "shuffle_ganon_bosskey"
+          ],
+          "hidden": [
+            "triforce_hunt",
+            "triforce_count_per_world",
+            "triforce_goal_per_world",
+            "ganon_bosskey_stones",
+            "ganon_bosskey_medallions",
+            "ganon_bosskey_rewards",
+            "ganon_bosskey_tokens",
+            "ganon_bosskey_hearts"
+          ],
+          "items": [
+            {
+              "stub": "Triforce Hunt Total Pieces",
+              "kind": "number",
+              "min": 0,
+              "max": 100,
+              "value": 0,
+              "tip": "The number of Triforce pieces that will be placed in the world. Set to 0 to disable Triforce Hunt.\n\nTriforce Pieces can be used as a requirement for the Rainbow Bridge, Ganon's Boss Key, Ganon's Soul, or the win condition. Keep in mind seed generation can fail if more pieces are placed than there are junk items in the item pool."
+            },
+            {
+              "stub": "Triforce Hunt Pieces Location",
+              "kind": "choice",
+              "choices": [
+                "Any Dungeon",
+                "Overworld",
+                "Anywhere"
+              ],
+              "value": 2,
+              "tip": "Any dungeon - Triforce pieces can only appear inside of any dungeon.\n\nOverworld - Triforce pieces can only appear outside of dungeons.\n\nAnywhere - Triforce pieces can appear anywhere in the world."
+            },
+            {
+              "id": "shuffle_ganon_bosskey",
+              "view": {
+                "label": "Ganon's Boss Key",
+                "tip": "Vanilla - Ganon's Boss Key will appear in the vanilla location.\n\nOwn dungeon - Ganon's Boss Key can appear anywhere inside Ganon's Castle.\n\nStart with - Places Ganon's Boss Key in your starting inventory.\n\nAny dungeon - Ganon's Boss Key can only appear inside of any dungeon.\n\nOverworld - Ganon's Boss Key can only appear outside of dungeons.\n\nAnywhere - Ganon's Boss Key can appear anywhere in the world.\n\nTrigger - These settings put the boss key on a trigger, granting the key once the requirements are met:\n- Stones: Obtain the specified amount of Spiritual Stones.\n- Medallions: Obtain the specified amount of medallions.\n- Dungeon rewards: Obtain the specified total sum of Spiritual Stones or medallions.\n- Dungeons: Complete the specified amount of dungeons. Dungeons are considered complete after stepping into the blue warp after the boss.\n- Tokens: Obtain the specified amount of Skulltula tokens.\n- Triforce Pieces: Obtain the specified amount of Triforce Pieces.\n\nSame Region - Ganon's Boss Key can only appear in Ganon's Castle or a nearby area.",
+                "opts": [
+                  {
+                    "label": "Vanilla",
+                    "ours": "vanilla",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Own Dungeon",
+                    "ours": "dungeon",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Start With",
+                    "ours": "remove",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Any Dungeon",
+                    "ours": "any_dungeon",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Overworld",
+                    "ours": "overworld",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Anywhere",
+                    "ours": "keysanity",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Trigger-Stones",
+                    "ours": "stones",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Trigger-Medallions",
+                    "ours": "medallions",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Trigger-Rewards",
+                    "ours": "dungeons",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Trigger-Dungeons",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Trigger-Tokens",
+                    "ours": "tokens",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Trigger-Triforce Pieces",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Same Region",
+                    "ours": "regional",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "stub": "GBK Reward Options",
+              "kind": "choice",
+              "choices": [
+                "Standard Reward",
+                "Greg as Reward",
+                "Greg as Wildcard"
+              ],
+              "value": 0,
+              "tip": "Standard Rewards - Greg does not change logic, Greg does not help obtain GBK, max number of rewards on slider does not change.\n\nGreg as Reward - Greg does change logic (can be part of expected path for obtaining GBK), Greg helps obtain GBK, max number of rewards on slider increases by 1 to account for Greg.\n\nGreg as Wildcard - Greg does not change logic, Greg helps obtain GBK, max number of rewards on slider does not change."
+            },
+            {
+              "stub": "Ganon's Soul",
+              "kind": "choice",
+              "choices": [
+                "Start With",
+                "Any Dungeon",
+                "Overworld",
+                "Anywhere",
+                "Trigger-Stones",
+                "Trigger-Medallions",
+                "Trigger-Rewards",
+                "Trigger-Dungeons",
+                "Trigger-Tokens",
+                "Trigger-Triforce Pieces"
+              ],
+              "value": 0,
+              "tip": ""
+            },
+            {
+              "stub": "Win Condition",
+              "kind": "choice",
+              "choices": [
+                "Defeat Ganon",
+                "Anywhere",
+                "Trigger-Stones",
+                "Trigger-Medallions",
+                "Trigger-Rewards",
+                "Trigger-Dungeons",
+                "Trigger-Tokens",
+                "Trigger-Triforce Pieces"
+              ],
+              "value": 0,
+              "tip": "Defeat Ganon - Defeat Ganon to complete the game.\n\nAnywhere - Collect the Triforce to complete the game. It can appear anywhere in the world.\n\nTrigger - These settings put the completing the game on a trigger, playing the credits when the requirements are met:\n- Stones: Obtain the specified amount of Spiritual Stones.\n- Medallions: Obtain the specified amount of medallions.\n- Dungeon rewards: Obtain the specified total sum of Spiritual Stones or medallions.\n- Dungeons: Complete the specified amount of dungeons. Dungeons are considered complete after stepping into the blue warp after the boss.\n- Tokens: Obtain the specified amount of Skulltula tokens.\n- Triforce Pieces: Obtain the specified amount of Triforce Pieces."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "World",
+      "heading": "Randomizer",
+      "sections": [
+        {
+          "label": "Area Access",
+          "ids": [
+            "open_forest",
+            "open_kakariko",
+            "open_door_of_time",
+            "zora_fountain",
+            "jabu_open",
+            "gerudo_fortress",
+            "gerudo_bridge_open",
+            "trials_random",
+            "trials"
+          ],
+          "hidden": [
+            "bridge",
+            "bridge_stones",
+            "bridge_medallions",
+            "bridge_rewards",
+            "bridge_tokens",
+            "bridge_hearts"
+          ],
+          "items": [
+            {
+              "id": "open_forest",
+              "view": {
+                "label": "Kokiri Forest",
+                "tip": "Whether the way out of the forest and into the Deku Tree is blocked.\n\nOpen - Nothing blocks the forest or the Deku Tree.\n\nClosed Deku - The forest exit is open but the Deku Tree is closed.\n\nClosed - The forest and the Deku Tree stay closed until the story opens them.",
+                "opts": [
+                  {
+                    "label": "Open",
+                    "ours": "open",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Closed Deku",
+                    "ours": "closed_deku",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Closed",
+                    "ours": "closed",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "open_kakariko"
+            },
+            {
+              "id": "open_door_of_time",
+              "view": {
+                "label": "Door of Time",
+                "tip": "Closed - The Ocarina of Time, the Song of Time and all three Spiritual Stones are required to open the Door of Time.\n\nSong only - Play the Song of Time in front of the Door of Time to open it.\n\nOpen - The Door of Time is permanently open with no requirements.",
+                "opts": [
+                  {
+                    "label": "Closed",
+                    "ours": "false",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Song only",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Open",
+                    "ours": "true",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "zora_fountain",
+              "view": {
+                "label": "Zora's Fountain",
+                "tip": "Closed - King Zora obstructs the way to Zora's Fountain. Ruto's Letter must be shown as child Link in order to move him in both time periods.\n\nClosed as child - Ruto's Letter is only required to move King Zora as child Link. Zora's Fountain starts open as adult.\n\nOpen - King Zora has already mweeped out of the way in both time periods. Ruto's Letter is removed from the item pool.",
+                "opts": [
+                  {
+                    "label": "Closed",
+                    "ours": "closed",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Closed as child",
+                    "ours": "adult",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Open",
+                    "ours": "open",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "stub": "Sleeping Waterfall",
+              "kind": "choice",
+              "choices": [
+                "Closed",
+                "Open"
+              ],
+              "value": 0,
+              "tip": "Closed - Sleeping Waterfall obstructs the entrance to Zora's Domain. Zelda's Lullaby must be played in order to open it (but only once; then it stays open in both time periods).\n\nOpen - Sleeping Waterfall is always open. Link may always enter Zora's Domain."
+            },
+            {
+              "id": "jabu_open",
+              "view": {
+                "label": "Jabu-Jabu",
+                "tip": "Closed - A fish is required to open Jabu-Jabu's mouth.\n\nOpen - Jabu-Jabu's mouth opens without the need for a fish.",
+                "opts": [
+                  {
+                    "label": "Closed",
+                    "ours": "false",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Open",
+                    "ours": "true",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "stub": "Lock Overworld Doors",
+              "kind": "toggle",
+              "tip": "Add locks to all wooden overworld doors, requiring specific small keys to open them"
+            },
+            {
+              "id": "gerudo_fortress",
+              "view": {
+                "label": "Fortress Carpenters",
+                "tip": "Sets the state of the carpenters captured by Gerudo in Gerudo Fortress, and with it the number of guards that spawn.\n\nNormal - All 4 carpenters are required to be saved.\n\nFast - Only the bottom left carpenter requires rescuing.\n\nFree - Bridge is repaired from start, and Nabooru cannot spawn.\nIf the Gerudo Membership Card isn't shuffled, you start with it.\n\nOnly \"Normal\" is compatible with Gerudo Fortress Keyrings.",
+                "opts": [
+                  {
+                    "label": "Normal",
+                    "ours": "normal",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Fast",
+                    "ours": "fast",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Free",
+                    "ours": "open",
+                    "live": false,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "gerudo_bridge_open",
+              "view": {
+                "label": "Gerudo Valley Bridge",
+                "tip": "Vanilla - The bridge in Gerudo Valley is broken until the carpenters are rescued.\n\nRepaired - The broken bridge in Gerudo Valley is repaired from the start, so adult Link can cross without Epona or the Longshot. The carpenters in the Thieves' Hideout are not rescued, so the guards, the rescue and the Gerudo Membership Card stay as they are. Experimental, untested in the game.",
+                "opts": [
+                  {
+                    "label": "Vanilla",
+                    "ours": "false",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Repaired",
+                    "ours": "true",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "stub": "Rainbow Bridge",
+              "kind": "choice",
+              "choices": [
+                "Vanilla",
+                "Always open",
+                "Stones",
+                "Medallions",
+                "Dungeon rewards",
+                "Dungeons",
+                "Tokens",
+                "Triforce Pieces",
+                "Greg"
+              ],
+              "value": 0,
+              "tip": "Alters the requirements to open the bridge to Ganon's Castle.\n\nVanilla - Obtain the Shadow Medallion, Spirit Medallion and Light Arrows.\n\nAlways open - No requirements.\n\nStones - Obtain the specified amount of Spiritual Stones.\n\nMedallions - Obtain the specified amount of medallions.\n\nDungeon rewards - Obtain the specified total sum of Spiritual Stones or medallions.\n\nDungeons - Complete the specified amount of dungeons. Dungeons are considered complete after stepping into the blue warp after the boss.\n\nTokens - Obtain the specified amount of Skulltula tokens.\n\nGreg - Find Greg the Green Rupee"
+            },
+            {
+              "id": "trials_random",
+              "view": {
+                "label": "Ganon's Trials",
+                "tip": "Sets the number of Ganon's Trials required to dispel the barrier.\n\nSkip - No Trials are required and the barrier is already dispelled.\n\nSet Number - Select a number of trials that will be required from the slider below. Which specific trials you need to complete will be random.\n\nRandom Number - A random number and set of trials will be required.",
+                "opts": [
+                  {
+                    "label": "Skip",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Set Number",
+                    "ours": "false",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Random Number",
+                    "ours": "true",
+                    "live": false,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "trials",
+              "view": {
+                "label": "Ganon's Trials Count",
+                "tip": "Set the number of trials required to enter Ganon's Tower.",
+                "opts": [],
+                "kind": "number",
+                "min": 0,
+                "max": 6,
+                "live": false
+              }
+            },
+            {
+              "stub": "Medallion Locked Trials",
+              "kind": "toggle",
+              "tip": "Doors to trials will be barred until their corresponding medallion is acquired."
+            }
+          ]
+        },
+        {
+          "label": "Entrances",
+          "ids": [
+            "shuffle_entrances"
+          ],
+          "hidden": [],
+          "items": [
+            {
+              "id": "shuffle_entrances",
+              "view": {
+                "label": "Shuffle Dungeon Entrances",
+                "tip": "Shuffle the pool of dungeon entrances, including Bottom of the Well, Ice Cavern and Gerudo Training Ground.\n\nShuffling Ganon's Castle can be enabled separately.\n\nAdditionally, the entrances of Deku Tree, Fire Temple, Bottom of the Well and Gerudo Training Ground are opened for both child and adult.\n\n- Deku Tree will be open for adult after Mido has seen child Link with a sword and a shield.\n- Bottom of the Well will be open for adult after playing Song of Storms to the Windmill guy as child.\n- Gerudo Training Ground will be open for child after adult has paid to open the gate once.",
+                "opts": [
+                  {
+                    "label": "Off",
+                    "ours": "off",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "On",
+                    "ours": "dungeons",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "On + Ganon",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dungeon",
+      "label": "Dungeons",
+      "heading": "Randomizer",
+      "sections": [
+        {
+          "label": "Dungeon Items",
+          "ids": [
+            "shuffle_mapcompass",
+            "shuffle_smallkeys",
+            "shuffle_bosskeys",
+            "shuffle_dungeon_rewards",
+            "shuffle_hideoutkeys"
+          ],
+          "hidden": [],
+          "items": [
+            {
+              "id": "shuffle_mapcompass",
+              "view": {
+                "label": "Maps/Compasses",
+                "tip": "Start with - You will start with Maps & Compasses from all dungeons.\n\nVanilla - Maps & Compasses will appear in their vanilla locations.\n\nOwn dungeon - Maps & Compasses can only appear in their respective dungeon.\n\nAny dungeon - Maps & Compasses can only appear inside of any dungeon.\n\nOverworld - Maps & Compasses can only appear outside of dungeons.\n\nAnywhere - Maps & Compasses can appear anywhere in the world.\n\nSame Region - Maps & Compasses can only appear in their dungeon or a nearby area.",
+                "opts": [
+                  {
+                    "label": "Start With",
+                    "ours": "startwith",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Vanilla",
+                    "ours": "vanilla",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Own Dungeon",
+                    "ours": "dungeon",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Any Dungeon",
+                    "ours": "any_dungeon",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Overworld",
+                    "ours": "overworld",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Anywhere",
+                    "ours": "keysanity",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Same Region",
+                    "ours": "regional",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "shuffle_smallkeys",
+              "view": {
+                "label": "Small Key Shuffle",
+                "tip": "Start with - You will start with all Small Keys from all dungeons.\n\nVanilla - Small Keys will appear in their vanilla locations. You start with 3 keys in Spirit Temple MQ because the vanilla key layout is not beatable in logic.\n\nOwn dungeon - Small Keys can only appear in their respective dungeon. If Fire Temple is not a Master Quest dungeon, the door to the Boss Key chest will be unlocked.\n\nAny dungeon - Small Keys can only appear inside of any dungeon.\n\nOverworld - Small Keys can only appear outside of dungeons.\n\nAnywhere - Small Keys can appear anywhere in the world.",
+                "opts": [
+                  {
+                    "label": "Start With",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Vanilla",
+                    "ours": "vanilla",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Own Dungeon",
+                    "ours": "dungeon",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Any Dungeon",
+                    "ours": "any_dungeon",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Overworld",
+                    "ours": "overworld",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Anywhere",
+                    "ours": "keysanity",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "shuffle_bosskeys",
+              "view": {
+                "label": "Boss Key Shuffle",
+                "tip": "Start with - You will start with Boss Keys from all dungeons.\n\nVanilla - Boss Keys will appear in their vanilla locations.\n\nOwn dungeon - Boss Keys can only appear in their respective dungeon.\n\nAny dungeon - Boss Keys can only appear inside of any dungeon.\n\nOverworld - Boss Keys can only appear outside of dungeons.\n\nAnywhere - Boss Keys can appear anywhere in the world.\n\nSame Region - Boss Keys can only appear in their dungeon or a nearby area.",
+                "opts": [
+                  {
+                    "label": "Start With",
+                    "ours": "remove",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Vanilla",
+                    "ours": "vanilla",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Own Dungeon",
+                    "ours": "dungeon",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Any Dungeon",
+                    "ours": "any_dungeon",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Overworld",
+                    "ours": "overworld",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Anywhere",
+                    "ours": "keysanity",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Same Region",
+                    "ours": "regional",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "shuffle_dungeon_rewards",
+              "view": {
+                "label": "Shuffle Dungeon Rewards",
+                "tip": "Shuffles the location of Spiritual Stones and medallions.\nVanilla - Spiritual Stones and medallions will be given by their respective boss.\n\nEnd of dungeons - Spiritual Stones and medallions will be given as rewards for beating major dungeons. Link will always start with one stone or medallion.\n\nAny dungeon - Spiritual Stones and medallions can be found inside any dungeon.\n\nOverworld - Spiritual Stones and medallions can only be found outside of dungeons.\n\nAnywhere - Spiritual Stones and medallions can appear anywhere.",
+                "opts": [
+                  {
+                    "label": "Vanilla",
+                    "ours": "false",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "End of Dungeons",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Own Dungeon",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Any Dungeon",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Overworld",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Anywhere",
+                    "ours": "true",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "shuffle_hideoutkeys",
+              "view": {
+                "label": "Gerudo Fortress Keys",
+                "tip": "Vanilla - Thieves' Hideout Keys will appear in their vanilla locations.\n\nAny dungeon - Thieves' Hideout Keys can only appear inside of any dungeon.\n\nOverworld - Thieves' Hideout Keys can only appear outside of dungeons.\n\nAnywhere - Thieves' Hideout Keys can appear anywhere in the world.",
+                "opts": [
+                  {
+                    "label": "Vanilla",
+                    "ours": "vanilla",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Any Dungeon",
+                    "ours": "any_dungeon",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Overworld",
+                    "ours": "overworld",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Anywhere",
+                    "ours": "keysanity",
+                    "live": false,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "stub": "Shuffle Boss Souls",
+              "kind": "choice",
+              "choices": [
+                "Off",
+                "On"
+              ],
+              "value": 0,
+              "tip": "Shuffles 8 boss souls (one for each blue warp dungeon). A boss will not appear until you collect its respective soul."
+            }
+          ]
+        },
+        {
+          "label": "Keyrings",
+          "ids": [],
+          "hidden": [],
+          "items": [
+            {
+              "stub": "Keyrings",
+              "kind": "choice",
+              "choices": [
+                "Off",
+                "Random",
+                "Count",
+                "Selection"
+              ],
+              "value": 0,
+              "tip": "Keyrings will replace all small keys from a particular dungeon with a single keyring that awards all keys for its associated dungeon.\n\nOff - No dungeons will have their keys replaced with keyrings.\n\nRandom - A random amount of dungeons will have their keys replaced with keyrings.\n\nCount - A specified amount of randomly selected dungeons will have their keys replaced with keyrings.\n\nSelection - Hand select which dungeons will have their keys replaced with keyrings\n(can also be left as random, in which case each one will have a 50% chance of being a keyring).\n\nSelecting keyring for dungeons will have no effect if Small Keys are set to Start With or Vanilla.\n\nThe maximum amount of Keyrings that can be selected by Random or Count is 8, plus one if Gerudo Fortress Carpenters is set to Normal and Gerudo Fortress Keys is set to anything other than Vanilla, plus one if Shuffle Chest Minigame is on."
+            }
+          ]
+        },
+        {
+          "label": "Silver Rupees",
+          "ids": [
+            "shuffle_silver_rupees"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locations",
+      "label": "Shuffle",
+      "heading": "Randomizer",
+      "sections": [
+        {
+          "label": "Chests",
+          "ids": [],
+          "hidden": [
+            "shuffle_chests",
+            "shuffle_boss_hearts",
+            "shuffle_cows_other",
+            "shuffle_rewards",
+            "shuffle_rewards_extra",
+            "shuffle_scrubs",
+            "shuffle_scrubs_b"
+          ],
+          "items": []
+        },
+        {
+          "label": "Items",
+          "ids": [
+            "shuffle_songs",
+            "shuffle_skulltulas",
+            "shuffle_freestanding_items"
+          ],
+          "hidden": [],
+          "items": [
+            {
+              "id": "shuffle_songs"
+            },
+            {
+              "id": "shuffle_skulltulas",
+              "view": {
+                "label": "Gold Skulltulas",
+                "tip": "Whether Gold Skulltulas drop random items, and their tokens join the item pool.\n\nOff - Every Gold Skulltula drops its token.\n\nDungeons - Gold Skulltulas inside dungeons drop random items.\n\nOverworld - Gold Skulltulas outside dungeons drop random items.\n\nEverywhere - Every Gold Skulltula drops a random item. The ones whose spot is still unsure only drop minor items such as rupees and hearts.",
+                "opts": [
+                  {
+                    "label": "Off",
+                    "ours": "off",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Dungeons",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Overworld",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Everywhere",
+                    "ours": "matched",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "shuffle_freestanding_items",
+              "view": {
+                "label": "Freestanding Items",
+                "tip": "Which items lying on the ground are shuffled. Pieces of Heart on the ground are always shuffled.\n\nOff - Only Pieces of Heart are shuffled.\n\nDungeons - Every freestanding item inside dungeons is shuffled.\n\nOverworld - Every freestanding item outside dungeons is shuffled.\n\nEverywhere - Every freestanding item is shuffled, including the ones only the remake has.",
+                "opts": [
+                  {
+                    "label": "Off",
+                    "ours": "off",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Dungeons",
+                    "ours": "dungeons",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Overworld",
+                    "ours": "overworld",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Everywhere",
+                    "ours": "all",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Shops",
+          "ids": [
+            "shuffle_shops",
+            "shopsanity_prices",
+            "shuffle_scrubs_a",
+            "scrub_prices",
+            "scrub_price_fixed",
+            "shuffle_merchants",
+            "merchant_prices",
+            "merchant_price_fixed"
+          ],
+          "hidden": [],
+          "items": [
+            {
+              "id": "shuffle_shops",
+              "view": {
+                "label": "Shopsanity",
+                "tip": "Off - All shop items will be the same as vanilla.\n\n0 Items - Vanilla shop items will be shuffled among different shops.\n\n1-4 Items - Vanilla shop items will be shuffled among different shops, and each shop will contain 1-4 non-vanilla shop items (special deals).\n\nRandom - Vanilla shop items will be shuffled among different shops, and each shop will contain a random number (0-4) of non-vanilla shop items. The Kokiri Shop always gets at least one.\n\nA special deal sells its item once. It can hold anything that cannot be held twice, upgrades at the tier you must already have reached, and songs when songs are shuffled anywhere. Ammo, refills and hearts only go to the two Bazaars and the Bombchu Shop, where one purchase closes the slot.\n\nNot working yet:\n- The Potion Shops and the Happy Mask Shop get no special deals.\n- Untested in the game except one Kokiri Shop deal.",
+                "opts": [
+                  {
+                    "label": "Off",
+                    "ours": "off",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "0 Items",
+                    "ours": "shuffle",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "1 Item",
+                    "ours": "deals_1",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "2 Items",
+                    "ours": "deals_2",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "3 Items",
+                    "ours": "deals_3",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "4 Items",
+                    "ours": "deals_4",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Random",
+                    "ours": "random",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "shopsanity_prices",
+              "view": {
+                "label": "Shopsanity Prices",
+                "tip": "The price range of the non-vanilla shop items, named by the wallet that can pay the highest price. Prices lean to the middle of the range, in steps of 5 rupees, and vanilla shop items keep their own price.\n\nAffordable - Every item costs 10 rupees.\n\nStarting Wallet - 10 to 200 rupees.\n\nAdult Wallet - 10 to 500 rupees. Items above 200 need the Adult's Wallet in logic.\n\nGiant's Wallet - 10 to 995 rupees. Items above 500 need the Giant's Wallet in logic.\n\nThe remake's wallets hold 200, 500 and 1000 rupees, and there is no Tycoon's Wallet. Kokiri Shop items never cost more than 200, so the Kokiri Sword and other early items stay in reach.",
+                "opts": [
+                  {
+                    "label": "Affordable",
+                    "ours": "affordable",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Starting Wallet",
+                    "ours": "starting",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Adult Wallet",
+                    "ours": "adult",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Giant's Wallet",
+                    "ours": "giant",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "shuffle_scrubs_a",
+              "view": {
+                "label": "Shuffle Scrubs",
+                "tip": "Off - Only the Hyrule Field grotto scrub (Piece of Heart) is shuffled.\n\nOne-Time Sales - Also the three scrubs that sell something once: the Death Mountain Crater scrub (Piece of Heart) and the two Lost Woods scrubs that sell the Deku Stick and Deku Nut upgrades. Prices stay the same, and the sale text still names the original item.\n\nAll - Also the two scrubs that sell ammo again and again (Lost Woods grotto Deku Seeds, Jabu Jabu's Belly Deku Nuts) become one-time sales of a random item.",
+                "opts": [
+                  {
+                    "label": "Off",
+                    "ours": "false",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "One-Time Sales",
+                    "ours": "true",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "All",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "scrub_prices",
+              "view": {
+                "label": "Scrubs Prices",
+                "tip": "Vanilla - The same price as the item it replaced.\nCheap Balanced - Prices will range between 0 to 95 rupees, favoring lower numbers.\nBalanced - Prices will range between 0 to 300 rupees, favoring lower numbers.\nFixed - A fixed number.\nRange - A random point between specific ranges.\nSet By Wallet - Set weights that decide the choice of each wallet, and get a random price in that range if that wallet is chosen.\n\nThe scrub always says the price it really takes. It calls its item a Mystery Item unless Scrub Hint Text (Hints page) is on.\n\nNot working yet:\n- Balanced, Range and Set By Wallet are not built.\n- Prices stop at 99, so the starting wallet can always pay.",
+                "opts": [
+                  {
+                    "label": "Vanilla",
+                    "ours": "vanilla",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Cheap Balanced",
+                    "ours": "cheap",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Balanced",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Fixed",
+                    "ours": "fixed",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Range",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Set By Wallet",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "scrub_price_fixed",
+              "view": {
+                "label": "Scrubs Fixed Price",
+                "tip": "The price of every shuffled scrub when Scrubs Prices is Fixed.",
+                "opts": [],
+                "kind": "number",
+                "min": 0,
+                "max": 99,
+                "live": true
+              }
+            },
+            {
+              "id": "shuffle_merchants",
+              "view": {
+                "label": "Shuffle Merchants",
+                "tip": "This setting governs if the Bean Salesman, Medigoron, Granny and the Carpet Salesman sell a random item.\n\nBean Merchant Only - Only the Bean Salesman will have a check.\n\nAll But Beans - Medigoron, Granny and the Carpet Salesman will have checks.\n\nAll - Apply both effects.\n\nNot working yet:\n- Granny and the Carpet Salesman are not built, so All But Beans and All only shuffle Medigoron.\n- The Bean Salesman can only be shuffled while Skip Planting Beans is on (Logic / Goal page). Until then, Bean Merchant Only and All are grayed out.",
+                "opts": [
+                  {
+                    "label": "Off",
+                    "ours": "off",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Bean Merchant Only",
+                    "ours": "beans",
+                    "live": true,
+                    "needs": "plant_beans"
+                  },
+                  {
+                    "label": "All But Beans",
+                    "ours": "no_beans",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "All",
+                    "ours": "all",
+                    "live": true,
+                    "needs": "plant_beans"
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "merchant_prices",
+              "view": {
+                "label": "Merchant Prices",
+                "tip": "Vanilla - The merchant's usual price.\nCheap Balanced - Prices will range between 0 to 95 rupees, favoring lower numbers.\nBalanced - Prices will range between 0 to 300 rupees, favoring lower numbers.\nFixed - A fixed number.\nRange - A random point between specific ranges.\nSet By Wallet - Set weights that decide the choice of each wallet, and get a random price in that range if that wallet is chosen.\n\nOnly shuffled merchants change price (see Shuffle Merchants): Medigoron, and the Bean Merchant. Medigoron shows and takes the new price. The Bean Merchant normally costs 60 once Skip Planting Beans is on.\n\nNot working yet:\n- Balanced, Range and Set By Wallet are not built.\n- Prices stop at 99, so the starting wallet can always pay.",
+                "opts": [
+                  {
+                    "label": "Vanilla",
+                    "ours": "vanilla",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Cheap Balanced",
+                    "ours": "cheap",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Balanced",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Fixed",
+                    "ours": "fixed",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Range",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  },
+                  {
+                    "label": "Set By Wallet",
+                    "ours": "",
+                    "live": false,
+                    "needs": ""
+                  }
+                ],
+                "kind": "pick"
+              }
+            },
+            {
+              "id": "merchant_price_fixed",
+              "view": {
+                "label": "Merchant Fixed Price",
+                "tip": "The price of every shuffled merchant when Merchant Prices is Fixed.",
+                "opts": [],
+                "kind": "number",
+                "min": 0,
+                "max": 99,
+                "live": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Sanities",
+          "ids": [
+            "shuffle_pots",
+            "shuffle_crates",
+            "shuffle_rocks",
+            "shuffle_grass",
+            "shuffle_beehives"
+          ],
+          "hidden": [],
+          "items": [
+            {
+              "id": "shuffle_pots"
+            },
+            {
+              "id": "shuffle_crates"
+            },
+            {
+              "id": "shuffle_rocks"
+            },
+            {
+              "id": "shuffle_grass"
+            },
+            {
+              "id": "shuffle_beehives"
+            }
+          ]
+        },
+        {
+          "label": "Rewards",
+          "ids": [
+            "shuffle_treasure_reward",
+            "shuffle_potion_shop",
+            "shuffle_trade_checks",
+            "shuffle_cows",
+            "shuffle_frog_songs",
+            "shuffle_frog_bug_heart",
+            "big_poe_one"
+          ],
+          "hidden": [],
+          "items": [
+            {
+              "id": "shuffle_treasure_reward"
+            },
+            {
+              "id": "shuffle_potion_shop"
+            },
+            {
+              "id": "shuffle_trade_checks"
+            },
+            {
+              "id": "shuffle_cows",
+              "view": {
+                "label": "Shuffle Cows",
+                "tip": "Each cow gives one extra shuffled item the first time its milk scene starts, with or without a bottle. The milk stays vanilla and stays repeatable.\n\nCovers all eight cows: Link's House, Gerudo Valley, Gerudo Fortress, the Death Mountain Trail and Hyrule Field grottos, behind Impa's house, and the two Lon Lon Ranch stable cows.",
+                "opts": [
+                  {
+                    "label": "Off",
+                    "ours": "false",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "On",
+                    "ours": "true",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "check"
+              }
+            },
+            {
+              "id": "shuffle_frog_songs"
+            },
+            {
+              "id": "shuffle_frog_bug_heart"
+            },
+            {
+              "id": "big_poe_one",
+              "view": {
+                "label": "Big Poe Target Count",
+                "tip": "The Poe collector will give a reward for turning in this many Big Poes.",
+                "opts": [
+                  {
+                    "label": "1",
+                    "ours": "true",
+                    "live": true,
+                    "needs": ""
+                  },
+                  {
+                    "label": "5",
+                    "ours": "false",
+                    "live": true,
+                    "needs": ""
+                  }
+                ],
+                "kind": "steps",
+                "min": 1,
+                "max": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "starting",
+      "label": "Starting inventory",
+      "heading": "Randomizer",
+      "sections": [
+        {
+          "label": "Start",
+          "ids": [
+            "starting_hearts",
+            "start_reward"
+          ]
+        },
+        {
+          "label": "Songs",
+          "ids": [
+            "starting_songs"
+          ]
+        },
+        {
+          "label": "Items",
+          "ids": [
+            "starting_items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "excluded",
+      "label": "Excluded locations",
+      "heading": "Randomizer",
+      "sections": [
+        {
+          "label": "Excluded locations",
+          "ids": [
+            "disabled_locations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timesavers",
+      "label": "Time savers",
+      "heading": "Gameplay",
+      "sections": [
+        {
+          "label": "Cutscenes",
+          "ids": [
+            "skip_intro",
+            "skip_cutscenes",
+            "faster_chests"
+          ]
+        },
+        {
+          "label": "Side quests",
+          "ids": [
+            "skip_mask_quest",
+            "anju_one_cucco"
+          ]
+        },
+        {
+          "label": "Dungeons",
+          "ids": [
+            "deku_bridge_safe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tweaks",
+      "label": "Tweaks",
+      "heading": "Gameplay",
+      "sections": [
+        {
+          "label": "Time of day",
+          "ids": [
+            "time_always_passes",
+            "early_beds"
+          ]
+        },
+        {
+          "label": "Link and Navi",
+          "ids": [
+            "navi_return",
+            "bunny_hood"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hints",
+      "label": "Hints",
+      "heading": "Gameplay",
+      "sections": [
+        {
+          "label": "Hints",
+          "ids": [
+            "gossip_hints",
+            "chests_match_contents",
+            "misc_hints",
+            "scrub_hint_text"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "default",
+      "name": "Default",
+      "tip": "Chests and the story and NPC rewards are shuffled, and keys stay in their own dungeon. Everything else keeps the standard rules.",
+      "order": 0,
+      "settings": {}
+    },
+    {
+      "id": "easy",
+      "name": "Easy",
+      "tip": "Keys are removed, the world is mostly open and the goals are short. A good first seed.",
+      "order": 10,
+      "settings": {
+        "shuffle_smallkeys": "remove",
+        "shuffle_bosskeys": "remove",
+        "shuffle_ganon_bosskey": "remove",
+        "shuffle_mapcompass": "startwith",
+        "open_forest": "open",
+        "open_kakariko": "open",
+        "zora_fountain": "open",
+        "gerudo_fortress": "fast",
+        "bridge": "stones",
+        "bridge_stones": 3,
+        "trials_random": false,
+        "trials": 0
+      }
+    },
+    {
+      "id": "keysanity",
+      "name": "Keysanity",
+      "tip": "Every dungeon key can be anywhere in the world. Maps and compasses are given to you.",
+      "order": 20,
+      "settings": {
+        "shuffle_smallkeys": "keysanity",
+        "shuffle_bosskeys": "keysanity",
+        "shuffle_ganon_bosskey": "keysanity",
+        "shuffle_mapcompass": "startwith"
+      }
+    },
+    {
+      "id": "full_shuffle",
+      "name": "Full shuffle",
+      "tip": "Every kind of check is shuffled and keys can be in any dungeon. Long and demanding.",
+      "order": 30,
+      "settings": {
+        "shuffle_chests": "all",
+        "shuffle_pots": "all",
+        "shuffle_crates": "all",
+        "shuffle_scrubs": "regular",
+        "shuffle_freestanding_items": "all",
+        "shuffle_smallkeys": "any_dungeon",
+        "shuffle_bosskeys": "any_dungeon",
+        "shuffle_ganon_bosskey": "medallions",
+        "ganon_bosskey_medallions": 6,
+        "shuffle_mapcompass": "any_dungeon",
+        "bridge": "dungeons",
+        "bridge_rewards": 9
+      }
+    },
+    {
+      "id": "open_world",
+      "name": "Open world",
+      "tip": "Nothing blocks your way. You start as an adult and the bridge is already up.",
+      "order": 40,
+      "settings": {
+        "starting_age": "adult",
+        "open_forest": "open",
+        "open_kakariko": "open",
+        "open_door_of_time": true,
+        "zora_fountain": "open",
+        "gerudo_fortress": "open",
+        "bridge": "open",
+        "shuffle_ganon_bosskey": "remove",
+        "trials_random": false,
+        "trials": 0
+      }
+    }
+  ]
+}

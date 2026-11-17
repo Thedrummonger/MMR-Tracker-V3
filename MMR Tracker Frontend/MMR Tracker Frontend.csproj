@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MMR_Tracker_Frontend</RootNamespace>
+    <AssemblyName>MMR Tracker Frontend</AssemblyName>
+    <ApplicationIcon>Moon.ico</ApplicationIcon>
+    <!-- Dialogs take a controller and are instantiated in code, never loaded by URI. -->
+    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.1.6" />
+    <PackageReference Include="Octokit" Version="8.1.1" />
+    <ProjectReference Include="..\MMR Tracker Core\MMR Tracker Core.csproj" />
+    <Reference Include="TDMUtils"><HintPath>..\TDMUtils.dll</HintPath></Reference>
+    <AvaloniaResource Include="Moon.ico" />
+    <Content Include="..\Games\MMR Tracker Game *\Logic Packs\*.logicpack.json" Link="Recources\Logic Packs\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>Frontend.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

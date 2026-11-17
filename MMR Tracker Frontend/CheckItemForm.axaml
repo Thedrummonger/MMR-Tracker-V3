@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MMR_Tracker_Frontend.CheckItemForm" Classes="tracker" Width="440" Height="440" MinWidth="280" MinHeight="220"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <DockPanel Margin="5">
+    <TextBox x:Name="textBox1" DockPanel.Dock="Top" Margin="0,0,0,4" TextChanged="textBox1_TextChanged" />
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="5" Margin="0,4,0,0">
+      <Button x:Name="button1" Content="Set Empty" Click="button1_Click" />
+      <Button Content="Select" Click="listBox1_DoubleClick" IsDefault="True" />
+      <Button Content="Cancel" Click="Cancel_Click" IsCancel="True" />
+    </StackPanel>
+    <ListBox x:Name="listBox1" DoubleTapped="listBox1_DoubleClick" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+  </DockPanel>
+</Window>
+

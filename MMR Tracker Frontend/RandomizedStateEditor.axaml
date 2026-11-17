@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MMR_Tracker_Frontend.RandomizedStateEditor" Classes="tracker" Title="Item Pool Options" Width="980" Height="600"
+        MinWidth="760" MinHeight="420" WindowStartupLocation="CenterOwner">
+  <Grid ColumnDefinitions="2*,*,*" Margin="5">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="0,0,5,0">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="Location Settings" VerticalAlignment="Center" />
+        <ComboBox x:Name="cmbLocationType" Grid.Column="1" MinWidth="140" />
+      </Grid>
+      <WrapPanel Grid.Row="1" Margin="0,4">
+        <Button x:Name="btnSetRandomized" Content="Randomize" Click="ChangeRandomizationState" />
+        <Button x:Name="btnSetUnRandomized" Content="Unrandomize" Click="ChangeRandomizationState" />
+        <Button x:Name="btnSetManual" Content="UnRand Manual" Click="ChangeRandomizationState" />
+        <Button x:Name="btnSetJunk" Content="Force Junk" Click="ChangeRandomizationState" />
+      </WrapPanel>
+      <TextBox x:Name="TxtLocationSearch" Grid.Row="2" Margin="0,0,0,4" />
+      <WrapPanel Grid.Row="3">
+        <CheckBox x:Name="chkShowRand" Content="Randomized" IsChecked="True" Margin="0,0,6,0" />
+        <CheckBox x:Name="chkShowUnrand" Content="Unrandomized" IsChecked="True" Margin="0,0,6,0" />
+        <CheckBox x:Name="chkShowManual" Content="Manual" IsChecked="True" Margin="0,0,6,0" />
+        <CheckBox x:Name="chkShowJunk" Content="Junk" IsChecked="True" />
+      </WrapPanel>
+      <DockPanel Grid.Row="4">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="2*,*,55" Margin="4">
+          <TextBlock Text="Entry" /><TextBlock Grid.Column="1" Text="Vanilla Item" /><TextBlock Grid.Column="2" Text="State" />
+        </Grid>
+        <ListBox x:Name="lvLocationList" SelectionMode="Multiple" />
+      </DockPanel>
+    </Grid>
+    <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*,Auto,Auto,*" Margin="0,0,5,0">
+      <DockPanel><Button Content="Add" DockPanel.Dock="Right" Click="btnAddStartingItem_Click" /><TextBlock Text="Available Starting Items" VerticalAlignment="Center" /></DockPanel>
+      <TextBox x:Name="txtSearchAvailableStarting" Grid.Row="1" Margin="0,4" />
+      <ListBox x:Name="lbAvailableStarting" Grid.Row="2" SelectionMode="Multiple" DoubleTapped="btnAddStartingItem_Click" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+      <DockPanel Grid.Row="3" Margin="0,4,0,0"><Button Content="Remove" DockPanel.Dock="Right" Click="btnRemoveStartingItem_Click" /><TextBlock Text="Current Starting Items" VerticalAlignment="Center" /></DockPanel>
+      <TextBox x:Name="txtSearchCurrentStarting" Grid.Row="4" Margin="0,4" />
+      <ListBox x:Name="lbCurrentStarting" Grid.Row="5" SelectionMode="Multiple" DoubleTapped="btnRemoveStartingItem_Click" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+    </Grid>
+    <Grid Grid.Column="2" RowDefinitions="Auto,Auto,*,Auto">
+      <TextBlock Text="Trick Settings" />
+      <TextBox x:Name="txtTrickSearch" Grid.Row="1" Margin="0,4" />
+      <ListBox x:Name="lvTricks" Grid.Row="2" />
+      <StackPanel Grid.Row="3" Spacing="3" Margin="0,4,0,0">
+        <TextBlock Text="Location String" /><TextBox x:Name="txtLocString" />
+        <TextBlock Text="Junk Location String" /><TextBox x:Name="txtjunkString" />
+        <TextBlock Text="Starting Item String" /><TextBox x:Name="txtStartString" />
+        <Button Content="Apply Strings" Click="btnApplySettingStrings_Click" HorizontalAlignment="Stretch" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>
+

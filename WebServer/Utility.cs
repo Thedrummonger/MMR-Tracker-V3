@@ -1,108 +1,38 @@
-﻿using System.Text;
-using TDMUtils;
-using static MMR_Tracker_V3.NetCode.NetData;
+using MMR_Tracker_Core.TrackerObjects;
+using MMR_Tracker_Core.NetCode;
 
-namespace WebServer
+namespace WebServer;
+
+internal static class Utility
 {
-    internal class Utility
-    {
-        public static Dictionary<int, Dictionary<string, int>> GetItemsBelongingToPlayer(int PlayerID, HashSet<Guid> FromPlayers)
+    public static TrackerPlayerReference PlayerReference(
+        string providerId,
+        string sessionId,
+        string playerId,
+        string playerName,
+        string gameId,
+        bool isLocal = false) => new()
         {
-            Dictionary<int, Dictionary<string, int>> MultiworldItemsForPlayer = [];
-            foreach (var ClientID in FromPlayers)
-            {
-                var Client = ServerThread.Clients[ClientID];
-                if (Client.MultiworldItemData.TryGetValue(PlayerID, out Dictionary<string, int> PlayerItems))
-                {
-                    MultiworldItemsForPlayer.Add(Client.PlayerID, PlayerItems);
-                }
-            }
-            return MultiworldItemsForPlayer;
-        }
-        public static Dictionary<string, string> GetCheckedLocations(HashSet<Guid> FromPlayers)
-        {
-            Dictionary<string, string> AllCheckedLocations = [];
-            foreach (var ClientID in FromPlayers)
-            {
-                var Client = ServerThread.Clients[ClientID];
-                foreach (var l in Client.OnlineLocationData)
-                {
-                    AllCheckedLocations[l.Key] = l.Value;
-                }
-            }
-            return AllCheckedLocations;
-        }
-        public static HashSet<Guid> GetPlayers(params int[] PlayerIDs)
-        {
-            HashSet<Guid> Whitelist = [];
-            foreach (var i in ServerThread.Clients)
-            {
-                if (PlayerIDs.Contains(i.Value.PlayerID))
-                {
-                    Whitelist.Add(i.Key);
-                }
-            }
-            return Whitelist;
-        }
-        public static HashSet<Guid> GetPlayersExcept(params int[] PlayerIDs)
-        {
-            HashSet<Guid> Whitelist = [];
-            foreach (var i in ServerThread.Clients)
-            {
-                if (PlayerIDs.Contains(i.Value.PlayerID)) { continue; }
-                Whitelist.Add(i.Key);
-            }
-            return Whitelist;
-        }
+            ProviderId = providerId,
+            SessionId = sessionId,
+            PlayerId = playerId,
+            Name = string.IsNullOrWhiteSpace(playerName) ? $"Player {playerId}" : playerName,
+            GameId = gameId,
+            IsLocal = isLocal,
+        };
 
-        public static void SendChatToClients(ChatMessage Chat, HashSet<Guid> _PlayerToUpdate)
+    public static ExternalLocationReference LocationReference(
+        string sessionId,
+        ServerClient client,
+        TrackerNetworkLocationState location) => new()
         {
-            IEnumerable<ServerClient> ClientsToUpdate = ServerThread.Clients.Where(x => _PlayerToUpdate.Contains(x.Key)).Select(x => x.Value);
-            NetPacket Update = new(-1, PacketType.ChatMessage)
-            {
-                ChatMessage = Chat
-            };
-            string PacketString = Update.ToFormattedJson();
-            foreach (var Client in ClientsToUpdate)
-            {
-                byte[] bytesToSend = ASCIIEncoding.ASCII.GetBytes(PacketString);
-                Client.NetClient.GetStream().Write(bytesToSend, 0, bytesToSend.Length);
-            }
-        }
-
-        public static void SendCheckedLocationsToClients(HashSet<Guid> _PlayerToUpdate, HashSet<Guid> _PlayersToGetDataFrom)
-        {
-            HashSet<Guid> PlayerToUpdate = _PlayerToUpdate ?? [];
-            HashSet<Guid> PlayersToGetDataFrom = _PlayersToGetDataFrom ?? [];
-            IEnumerable<ServerClient> ClientsToUpdate = ServerThread.Clients.Where(x => PlayerToUpdate.Contains(x.Key)).Select(x => x.Value);
-            NetPacket Update = new(-1, PacketType.OnlineSynedLocations)
-            {
-                LocationData = Utility.GetCheckedLocations(PlayersToGetDataFrom)
-            };
-            string PacketString = Update.ToFormattedJson();
-            foreach (var Client in ClientsToUpdate)
-            {
-                byte[] bytesToSend = ASCIIEncoding.ASCII.GetBytes(PacketString);
-                Client.NetClient.GetStream().Write(bytesToSend, 0, bytesToSend.Length);
-            }
-        }
-
-        public static void SendMultiworldItemsToClients(HashSet<Guid> _PlayerToUpdate, HashSet<Guid> _PlayersToGetDataFrom)
-        {
-            HashSet<Guid> PlayerToUpdate = _PlayerToUpdate ?? [];
-            HashSet<Guid> PlayersToGetDataFrom = _PlayersToGetDataFrom ?? [];
-            IEnumerable<ServerClient> ClientsToUpdate = ServerThread.Clients.Where(x => PlayerToUpdate.Contains(x.Key)).Select(x => x.Value);
-            foreach (var Client in ClientsToUpdate)
-            {
-                NetPacket Update = new(-1, PacketType.MultiWorldItems)
-                {
-                    ItemData = Utility.GetItemsBelongingToPlayer(Client.PlayerID, PlayersToGetDataFrom)
-                };
-                string PacketString = Update.ToFormattedJson();
-
-                byte[] bytesToSend = ASCIIEncoding.ASCII.GetBytes(PacketString);
-                Client.NetClient.GetStream().Write(bytesToSend, 0, bytesToSend.Length);
-            }
-        }
-    }
+            ProviderId = TrackerNetworkProtocol.ProviderId,
+            SessionId = sessionId,
+            WorldId = client.PlayerId,
+            PlayerId = client.PlayerId,
+            LocationId = location.LocationId,
+            Name = string.IsNullOrWhiteSpace(location.LocationName) ? location.LocationId : location.LocationName,
+            GameId = client.GameId,
+            NetworkIds = location.NetworkIds,
+        };
 }

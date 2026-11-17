@@ -1,0 +1,79 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MMR_Tracker_Frontend.MainInterface" Classes="tracker" Title="MMR Tracker" Width="520" Height="600"
+        MinWidth="380" MinHeight="300" Icon="/Moon.ico">
+  <DockPanel>
+    <Menu x:Name="menuStrip1" DockPanel.Dock="Top">
+      <MenuItem x:Name="fileToolMenuStrip" Header="File">
+        <MenuItem x:Name="NewToolStripMenuItem1" Header="New" />
+        <MenuItem Header="Load" Click="LoadToolStripMenuItem_Click" InputGesture="Ctrl+O" />
+        <MenuItem x:Name="SavetoolStripMenuItem" Header="Save" Click="SavetoolStripMenuItem1_Click" InputGesture="Ctrl+S" />
+        <MenuItem x:Name="SaveAsToolStripMenuItem" Header="Save as" Click="SavetoolStripMenuItem1_Click" />
+      </MenuItem>
+      <MenuItem x:Name="OptionstoolStripMenuItem" Header="Options">
+        <MenuItem x:Name="RandomizerOptionsToolStripMenuItem1" Header="Logic Options" />
+        <MenuItem Header="Item Pool Options" Click="logicOptionsToolStripMenuItem_Click" />
+        <MenuItem Header="Tracker Options" Click="miscOptionsToolStripMenuItem_Click" />
+      </MenuItem>
+      <MenuItem x:Name="toolsToolStripMenuItem" Header="Tools">
+        <MenuItem x:Name="importSpoilerLogToolStripMenuItem" Header="Import Spoiler Log" Click="importSpoilerLogToolStripMenuItem_Click" />
+        <MenuItem x:Name="PathFinderToolStripMenuItem" Header="Path Finder" Click="PathFinderToolStripMenuItem_Click" />
+        <MenuItem x:Name="netClientToolStripMenuItem" Header="Net Client" Click="netClientToolStripMenuItem_Click" />
+      </MenuItem>
+      <MenuItem x:Name="viewToolStripMenuItem" Header="View">
+        <MenuItem x:Name="locationsToolStripMenuItem" Header="Locations" Click="ViewToolStripMenuItem_Click" />
+        <MenuItem x:Name="entrancesToolStripMenuItem" Header="Entrances" Click="ViewToolStripMenuItem_Click" />
+        <MenuItem x:Name="checkedToolStripMenuItem" Header="Checked" Click="ViewToolStripMenuItem_Click" />
+      </MenuItem>
+      <MenuItem x:Name="undoToolStripMenuItem" Click="UndoRedo_Click" InputGesture="Ctrl+Z" ToolTip.Tip="Undo" AutomationProperties.Name="Undo">
+        <MenuItem.Header><PathIcon Width="16" Height="16" Data="M 1,7 L 7,1 L 7,5 L 10,5 C 14,5 16,8 16,12 L 16,15 L 13,15 L 13,12 C 13,9 12,8 10,8 L 7,8 L 7,12 Z" /></MenuItem.Header>
+      </MenuItem>
+      <MenuItem x:Name="redoToolStripMenuItem" Click="UndoRedo_Click" InputGesture="Ctrl+Y" ToolTip.Tip="Redo" AutomationProperties.Name="Redo">
+        <MenuItem.Header><PathIcon Width="16" Height="16" Data="M 15,7 L 9,1 L 9,5 L 6,5 C 2,5 0,8 0,12 L 0,15 L 3,15 L 3,12 C 3,9 4,8 6,8 L 9,8 L 9,12 Z" /></MenuItem.Header>
+      </MenuItem>
+      <MenuItem x:Name="refreshToolStripMenuItem" Click="UndoRedo_Click" InputGesture="F5" ToolTip.Tip="Refresh" AutomationProperties.Name="Refresh">
+        <MenuItem.Header><PathIcon Width="16" Height="16" Data="M 15,1 L 15,7 L 9,7 L 11,5 C 9,3 6,3 4,5 C 2,7 2,10 4,12 C 6,14 10,14 12,11 L 15,12 C 12,17 6,18 2,14 C -1,11 -1,6 2,3 C 5,0 10,0 13,3 Z" /></MenuItem.Header>
+      </MenuItem>
+    </Menu>
+    <Grid x:Name="tlpMaster" ColumnDefinitions="*,*" RowDefinitions="*,*" IsVisible="False">
+      <Grid x:Name="tlpLocations" RowDefinitions="Auto,Auto,*,Auto" Margin="3">
+        <TextBlock x:Name="lblAvailableLocation" Text="Available Locations" PointerPressed="HeaderLabel_Click" />
+        <TextBox x:Name="TXTLocSearch" Grid.Row="1" Margin="0,3" />
+        <ListBox x:Name="LBValidLocations" Grid.Row="2" SelectionMode="Multiple,Toggle" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+        <DockPanel Grid.Row="3" Margin="0,3,0,0">
+          <Button x:Name="BTNSetItem" Content="Mark Item" Click="BTNSetItem_Click" DockPanel.Dock="Right" />
+          <CheckBox x:Name="CHKShowAll" Content="Show All" MinHeight="24" />
+        </DockPanel>
+      </Grid>
+      <Grid x:Name="tlpEntrances" Grid.Column="1" RowDefinitions="Auto,Auto,*,Auto" Margin="3">
+        <TextBlock x:Name="lblAvailableEntrances" Text="Available Entrances" PointerPressed="HeaderLabel_Click" />
+        <TextBox x:Name="TXTEntSearch" Grid.Row="1" Margin="0,3" />
+        <ListBox x:Name="LBValidEntrances" Grid.Row="2" SelectionMode="Multiple,Toggle" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+        <Button x:Name="BTNSetEntrance" Grid.Row="3" Content="Mark Entrance" HorizontalAlignment="Right" Margin="0,3,0,0" Click="BTNSetItem_Click" />
+      </Grid>
+      <Grid x:Name="tlpChecked" Grid.Row="1" RowDefinitions="Auto,Auto,*" Margin="3">
+        <TextBlock x:Name="lblCheckedLocation" Text="Checked Locations" PointerPressed="HeaderLabel_Click" />
+        <TextBox x:Name="TXTCheckedSearch" Grid.Row="1" Margin="0,3" />
+        <ListBox x:Name="LBCheckedLocations" Grid.Row="2" SelectionMode="Multiple,Toggle" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+      </Grid>
+      <Grid x:Name="tlpPathFinder" Grid.Row="1" Grid.Column="1" RowDefinitions="Auto,Auto,Auto,*" Margin="3">
+        <TextBlock Text="Path Finder" />
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="0,3">
+          <TextBlock Text="Start" VerticalAlignment="Center" Margin="0,0,4,0" />
+          <ComboBox x:Name="CMBStart" Grid.Column="1" HorizontalAlignment="Stretch" />
+          <Button x:Name="lblSwapPathfinder" Grid.Column="2" Click="lblSwapPathfinder_Click" Margin="3,0,0,0" ToolTip.Tip="Swap start and destination" AutomationProperties.Name="Swap start and destination">
+            <PathIcon Width="16" Height="16" Data="M 4,0 L 0,4 L 3,4 L 3,13 L 5,13 L 5,4 L 8,4 Z M 12,16 L 8,12 L 11,12 L 11,3 L 13,3 L 13,12 L 16,12 Z" />
+          </Button>
+        </Grid>
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*" Margin="0,0,0,3">
+          <TextBlock Text="Destination" VerticalAlignment="Center" Margin="0,0,4,0" />
+          <ComboBox x:Name="CMBEnd" Grid.Column="1" HorizontalAlignment="Stretch" />
+        </Grid>
+        <DockPanel Grid.Row="3">
+          <Button x:Name="BTNFindPath" Content="Find Path" DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,3,0,0" Click="BTNFindPath_Click" />
+          <ListBox x:Name="LBPathFinder" ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+        </DockPanel>
+      </Grid>
+    </Grid>
+  </DockPanel>
+</Window>
+

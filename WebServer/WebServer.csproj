@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MMR Tracker V3\MMR Tracker V3.csproj" />
+    <ProjectReference Include="..\MMR Tracker Core\MMR Tracker Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

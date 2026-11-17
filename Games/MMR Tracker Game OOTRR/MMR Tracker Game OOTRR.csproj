@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MMR_Tracker_Game_OOTRR</RootNamespace>
+    <AssemblyName>MMR Tracker Game OOTRR</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\MMR Tracker Core\MMR Tracker Core.csproj" />
+    <EmbeddedResource Include="Data\*.json" />
+    <EmbeddedResource Include="Data\OOTRR-LICENSE;Data\OOTRR-NOTICE" />
+    <EmbeddedResource Include="Logic Packs\OOTRR.logicpack.json" />
+    <None Include="Data\OOTRR-LICENSE;Data\OOTRR-NOTICE" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
